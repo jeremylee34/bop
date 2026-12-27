@@ -283,3 +283,6 @@ a.fb-card::before{content:none;display:none}
 .review .avatar{width:28px;height:28px;border-radius:50%}
 .review .when a{color:inherit}
 #reviews .review .stars{color:#E8A500}
+/* wide fish & chips banner under the heading */
+.fish-banner{display:block;width:100%;height:auto;aspect-ratio:5/2;object-fit:cover;border-radius:18px;border:3px solid var(--yolk);margin:-8px 0 32px}
+@media(max-width:640px){.fish-banner{aspect-ratio:16/9;border-radius:14px}}
