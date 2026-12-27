@@ -284,7 +284,9 @@
   function renderFacebook(){
     if(!S.facebookFeed)return;
     var u='https://www.facebook.com/plugins/page.php?href='+encodeURIComponent('https://www.facebook.com/'+S.facebook)+'&tabs=timeline&width=500&height=560&small_header=true&adapt_container_width=true&hide_cover=false';
-    document.getElementById('fbFeed').innerHTML='<iframe title="Bop &amp; Roll on Facebook" src="'+u+'" width="500" height="560" style="border:2px solid var(--ink);border-radius:14px;max-width:100%;background:#fff" scrolling="no" frameborder="0" loading="lazy" allow="encrypted-media"></iframe>';
+    var link='https://www.facebook.com/'+esc(S.facebook);
+    document.getElementById('fbFeed').innerHTML='<div class="fb-grid"><div class="fb-frame"><div class="fb-fallback"><p>Our latest Facebook posts show here.</p><a class="btn btn-ink" href="'+link+'" target="_blank" rel="noopener">Open our Facebook page</a></div><iframe title="Bop &amp; Roll on Facebook" src="'+u+'" width="500" height="560" scrolling="no" frameborder="0" loading="lazy" allow="encrypted-media"></iframe></div>'
+      +'<div class="card fb-card"><h3>Follow us on Facebook</h3><p>New deals, holiday hours and specials go up on our page first.</p><a class="btn btn-ink" href="'+link+'" target="_blank" rel="noopener">Follow @'+esc(S.facebook)+'</a></div></div>';
     document.getElementById('fbWrap').hidden=false;
   }
 
