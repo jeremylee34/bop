@@ -63,7 +63,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;text-wrap:b
 
 /* marquee strip */
 .strip{background:var(--ink);color:var(--yolk);overflow:hidden;font-family:var(--display);font-size:1.05rem;white-space:nowrap}
-.strip .track{display:inline-flex;gap:28px;padding:12px 0;animation:slide 40s linear infinite}
+.strip .track{display:inline-flex;gap:28px;padding:12px 0;animation:slide 120s linear infinite}
 .strip span::after{content:"●";margin-left:28px;color:#fff;font-size:.6em;vertical-align:middle}
 @keyframes slide{to{transform:translateX(-50%)}}
 
