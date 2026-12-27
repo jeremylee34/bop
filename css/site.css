@@ -219,8 +219,8 @@ article.post a{font-weight:700}
 .more-posts ul{padding-left:1.1em}
 
 /* brown theme: big colour panels are cocoa with cream text, yellow is only an accent */
-:root{--cocoa:#5A3820;--cream:#FFF1DC}
-.hero,.post-hero,#reviews{background:var(--cocoa);color:var(--cream)}
+:root{--cocoa:#3A2314;--cream:#FFF1DC}
+.hero,.post-hero,#reviews,#deals{background:var(--cocoa);color:var(--cream)}
 .hero .btn-ghost,.post-hero .btn-ghost,#reviews .btn-ghost{color:var(--cream);border-color:var(--cream)}
 .hero .btn-ink,#reviews .btn-ink{border-color:var(--yolk)}
 .hero .btn:hover,#reviews .btn:hover{box-shadow:0 4px 0 var(--ink)}
@@ -231,3 +231,32 @@ article.post a{font-weight:700}
 #reviews .card .btn-ghost,#reviews .review .btn-ghost{color:var(--ink);border-color:var(--ink)}
 #reviews .card,#reviews .review{color:var(--ink)}
 .card.yolk{background:var(--rice)}
+
+/* deals on dark brown */
+#deals .sec-head p{color:#E7D3B8}
+#deals .group-label{color:var(--cream)}
+#deals .group-label::after{background:var(--cream)}
+#deals .deal{color:var(--ink)}
+/* brand logos on links: Uber Eats, Instagram, Facebook, Google, phone */
+a[data-link=uber]::before,a[href*="ubereats.com"]::before,
+a[data-link=instagram]::before,a[href*="instagram.com"]::before,
+a[data-link=facebook]::before,a[href*="facebook.com"]::before,
+a[data-link=review]::before,a[data-link=maps]::before,a[href*="google.com/maps"]::before,
+a[href^="tel:"]::before{content:"";display:inline-block;flex:none;width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.45em;background:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
+.btn::before{margin-right:0!important}
+a[data-link=uber],a[href*="ubereats.com"]{--ico:url(../img/icons/ubereats.svg)}
+a[data-link=uber]::before,a[href*="ubereats.com"]::before{background:#06C167}
+a[data-link=instagram],a[href*="instagram.com"]{--ico:url(../img/icons/instagram.svg)}
+a[data-link=instagram]::before,a[href*="instagram.com"]::before{background:#E4405F}
+a[data-link=facebook],a[href*="facebook.com"]{--ico:url(../img/icons/facebook.svg)}
+a[data-link=facebook]::before,a[href*="facebook.com"]::before{background:#1877F2}
+a[data-link=review]{--ico:url(../img/icons/google.svg)}
+a[data-link=review]::before{background:#4285F4}
+a[data-link=maps],a[href*="google.com/maps"]{--ico:url(../img/icons/googlemaps.svg)}
+a[data-link=maps]::before,a[href*="google.com/maps"]::before{background:#EA4335}
+a[href^="tel:"]{--ico:url(../img/icons/phone.svg)}
+a.phone.num::before{display:none}
+.socials a{display:inline-flex;align-items:center}
+a[data-link=review]{--ico:url(../img/icons/google.svg)}
+a[data-link=review]::before{background:#4285F4}
+a[data-link=uber]::before,a[href*="ubereats.com"]::before{width:1.6em;height:1.6em;vertical-align:-.45em}
