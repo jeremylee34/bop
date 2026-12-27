@@ -343,3 +343,9 @@ a.phone.num:hover .tap{background:var(--ink);color:var(--yolk)}
 .lightbox .lb-next{right:10px;top:50%;transform:translateY(-50%)}
 html.lb-open{overflow:hidden}
 @media (max-width:600px){.lightbox{padding:64px 8px 90px}.lightbox .lb-prev,.lightbox .lb-next{top:auto;bottom:20px;transform:none}.lightbox .lb-prev{left:calc(50% - 60px)}.lightbox .lb-next{right:calc(50% - 60px)}.lightbox img{max-width:94vw}}
+/* hint that photos open large */
+.tap-hint{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--ink)}
+.tap-hint::before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'/%3E%3C/svg%3E") center/contain no-repeat}
+.gallery .zoom{position:relative}
+.gallery .zoom::after{content:"";position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFE03A' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'/%3E%3C/svg%3E") center/15px no-repeat;opacity:.9}
+.gallery figure:hover .zoom::after{opacity:1}
