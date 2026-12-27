@@ -74,3 +74,7 @@ Posts quote prices from December 2026 and point readers to the home page menu fo
 ## Facebook box
 
 `"facebookFeed": true` in `settings.json` shows your latest Facebook posts using Facebook's official page box. Set it to `false` to hide it.
+
+## GitHub Pages
+
+`.github/workflows/deploy.yml` puts the site live on GitHub Pages whenever `main` changes and after each hourly price update. There's no build step. One-time setup: in the repo go to Settings > Pages and set Source to "GitHub Actions". For your own domain, add it under Settings > Pages > Custom domain and add the DNS records GitHub shows you. HTTPS is free and automatic.
