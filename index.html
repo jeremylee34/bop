@@ -9,6 +9,7 @@
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
 <link rel="stylesheet" href="css/site.css?v=dev">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "Bop & Roll", "url": "https://bopandroll.online/", "image": "https://bopandroll.online/img/hero.jpg", "description": "Korean snack bar in Miranda Mall: Korean fried chicken, cup bop, poke bowls, tteokbokki and fish and chips.", "servesCuisine": ["Korean", "Korean fried chicken", "Fish and chips"], "telephone": "+61 490 524 322", "priceRange": "$$", "address": {"@type": "PostalAddress", "streetAddress": "Shop 18, 4-6 Wandella Rd", "addressLocality": "Miranda", "addressRegion": "NSW", "postalCode": "2228", "addressCountry": "AU"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "10:00", "closes": "16:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "10:00", "closes": "17:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "10:00", "closes": "19:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "10:00", "closes": "19:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "10:00", "closes": "19:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "19:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "11:00", "closes": "16:00"}], "sameAs": ["https://www.instagram.com/bopnroll", "https://www.facebook.com/bopandroll"], "hasMenu": "https://bopandroll.online/#menu", "acceptsReservations": false}</script>
@@ -18,6 +19,17 @@
 
 
 <div class="notice" id="notice" hidden><div class="wrap" id="noticeText"></div></div>
+<script>
+/* Load settings before the page paints so the holiday/announcement bar is in place from the start (no layout shift). Tiny same-origin file. */
+(function(){try{var x=new XMLHttpRequest();x.open('GET','settings.json',false);x.send();if(x.status!==200)return;var S=window.__SETTINGS=JSON.parse(x.responseText);
+var o={};new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Sydney',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).forEach(function(p){o[p.type]=p.value;});var t=o.year+'-'+o.month+'-'+o.day;
+var esc=function(v){return String(v).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+var n=document.getElementById('notice'),nt=document.getElementById('noticeText');
+if(S.announcement){nt.textContent=S.announcement;n.hidden=false;return;}
+var up=(S.specialHours||[]).filter(function(x){return x.date>=t;}).sort(function(a,b){return a.date<b.date?-1:1;}).slice(0,4).filter(function(x){return /closed/i.test(x.hours);});
+if(up.length){nt.innerHTML='<b>Holiday hours</b> <span>Closed '+up.map(function(x){return esc(x.label);}).join(', ')+'. Full hours below.</span>';n.hidden=false;}
+}catch(e){}})();
+</script>
 
 <header class="nav">
   <div class="wrap">
@@ -346,7 +358,7 @@
   }
 
   document.getElementById('yr').textContent=new Date().getFullYear();
-  getJSON('settings.json').then(function(s){
+  (window.__SETTINGS?Promise.resolve(window.__SETTINGS):getJSON('settings.json')).then(function(s){
     S=s;applySettings();renderHours();setInterval(renderHours,60000);renderPhotos();renderFacebook();loadGoogle();copyPhone();
   }).catch(function(e){console.error(e);});
   getJSON('menu.json').then(renderMenu).catch(function(){document.getElementById('menuBody').innerHTML='<p class="loading">Menu could not load. Call us on 0490 524 322.</p>';});
