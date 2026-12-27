@@ -1,0 +1,42 @@
+# Copies prices from Square into menu.json every hour, so the website stays in step with the till.
+# Needs one secret in the GitHub repo: SQUARE_ACCESS_TOKEN (Settings > Secrets and variables > Actions).
+name: Update menu from Square
+on:
+  schedule:
+    - cron: "17 * * * *"   # every hour
+  workflow_dispatch: {}     # lets you press "Run workflow" to update straight away
+  push:
+    branches: [main]
+    paths: ["menu/**"]      # also runs when you edit the menu files
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build menu.json from Square
+        env:
+          SQUARE_ACCESS_TOKEN: ${{ secrets.SQUARE_ACCESS_TOKEN }}
+        run: |
+          if [ -z "$SQUARE_ACCESS_TOKEN" ]; then
+            echo "::warning::SQUARE_ACCESS_TOKEN secret is not set yet, so prices were not updated. See README."
+            echo "SKIP=1" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          node menu/build-menu.mjs
+      - name: Save if prices changed
+        if: env.SKIP != '1'
+        run: |
+          if git diff --quiet -I '"updated"' -- menu.json; then
+            echo "No price changes."
+          else
+            git config user.name "menu-bot"
+            git config user.email "menu-bot@users.noreply.github.com"
+            git add menu.json
+            git commit -m "Update menu prices from Square"
+            git push
+          fi

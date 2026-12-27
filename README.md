@@ -1,70 +1,80 @@
-# React + TypeScript + Vite
+# Bop & Roll website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A one-page website for Bop & Roll, Miranda. It has no build step and no database, so any static host can serve it.
 
-Currently, two official plugins are available:
+## What to change, and where
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+| You want to… | Change this |
+|---|---|
+| Change a price | **Change it in Square.** The website picks up the new price within the hour. |
+| Add a new item or deal | Add it in Square, then add one line to `menu/menu-items.csv` saying which section it goes in and what to call it. |
+| Add a deal that isn't in Square | Add a line to `menu/menu-items.csv` with the price filled in and the Square columns left empty. |
+| Take something off the website | Delete its line from `menu/menu-items.csv`. Square isn't touched. |
+| Rename or reorder sections, change a section photo | `menu/sections.csv` |
+| Phone, address, opening hours, Uber Eats link, socials | `settings.json` |
+| Holiday hours | `specialHours` in `settings.json`. Use `"open"`, `"closed"` or times like `"10:00-17:00"`. Past dates hide themselves. |
+| A banner at the top (e.g. "Closed for renovations") | `announcement` in `settings.json`. Leave it as `""` to hide it. |
 
-## Expanding the ESLint configuration
+CSV files open in Excel, Numbers or Google Sheets. Save them as CSV again.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### `menu/menu-items.csv` columns
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- **section**: must match a name in `sections.csv`
+- **square_item / square_variation**: the item and variation names exactly as they appear in Square. The price comes from there.
+- **name**: what customers see on the website
+- **details**: extra text. Use ` | ` to split it into bullet points on deal cards.
+- **price**: only used when the Square columns are empty. Can be text, like `2 for $5`.
+- **flags**: `spicy`, `extra-spicy`, `veg` or `addon`
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+If a Square item is renamed or deleted, the website keeps its last price, and the update log lists it under "Check these".
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Google reviews and photos (optional)
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+The site already links to your Google reviews. To show your star rating, recent reviews and Google photos on the page:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+1. In Google Cloud, create an API key with **Places API (New)** turned on. Restrict it to your website's address.
+2. Find your Place ID with Google's Place ID Finder.
+3. Put both in `settings.json` as `googleApiKey` and `googlePlaceId`.
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-# bop
+Also set `googleReviewUrl` to your "Ask for reviews" link from Google Business Profile, so the "Write a review" buttons open the review box.
+
+Google gives a monthly free allowance that a small shop's site normally stays inside, but check current pricing when you set it up.
+
+## Instagram photos (optional)
+
+1. Make a free account at behold.so and connect @bopnroll.
+2. Create a feed and copy its feed ID.
+3. Put it in `settings.json` as `instagramWidgetId`.
+
+New posts then appear on the site by themselves. Without an ID, the site shows a button to your Instagram.
+
+## Hosting (free)
+
+1. Put this folder in a GitHub repository.
+2. In the repo, go to **Settings > Secrets and variables > Actions** and add a secret named `SQUARE_ACCESS_TOKEN`. To get the token, open developer.squareup.com, create an application and copy the **Production access token**. Treat it like a password.
+3. Connect the repo to **Cloudflare Pages** or **Netlify** (free plans). There's no build command, and the output folder is the root (`/`).
+4. Add your own domain in Cloudflare or Netlify if you have one, e.g. bopandroll.com.au.
+
+The **Update menu from Square** workflow then runs every hour. You can also run it by hand from the Actions tab.
+
+To test without Square: `node menu/build-menu.mjs --catalog saved-catalog.json`.
+
+## Blog
+
+The blog pages are in `blog/`. Each post is a plain HTML file, so you can open one and edit the words. To add a post, copy an existing one, change the text, and add a link to it in `blog/index.html` and `sitemap.xml`.
+
+Posts quote prices from December 2026 and point readers to the home page menu for today's prices. If a price in a post changes, edit that line in the post.
+
+## Before going live: search engines
+
+1. In `sitemap.xml` and `robots.txt`, replace `https://jeremylee34.github.io/bop/` with your real address once you have one, e.g. `www.bopandroll.com.au`.
+2. Add the site to Google Search Console and submit `sitemap.xml`.
+3. Put the website address in your Google Business Profile, Instagram bio and Facebook page.
+
+## Facebook box
+
+`"facebookFeed": true` in `settings.json` shows your latest Facebook posts using Facebook's official page box. Set it to `false` to hide it.
+
+## GitHub Pages
+
+`.github/workflows/deploy.yml` puts the site live on GitHub Pages whenever `main` changes and after each hourly price update. There's no build step. One-time setup: in the repo go to Settings > Pages and set Source to "GitHub Actions". For your own domain, add it under Settings > Pages > Custom domain and add the DNS records GitHub shows you. HTTPS is free and automatic.

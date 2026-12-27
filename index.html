@@ -1,13 +1,308 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vite + React + TS</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Bop &amp; Roll Miranda | Korean Fried Chicken, Poke &amp; Fish and Chips</title>
+<meta name="claude:search" content="One-page restaurant website for a Korean snack bar: deals, full menu with prices, fish and chips, reviews, photos, opening hours and location. Visitors call for pickup or order delivery. Bold yellow and black takeaway style.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Bop & Roll, Korean snack bar in Miranda Mall, Sydney. Korean fried chicken, cup bop, poke bowls, tteokbokki and fish & chips. Call for pickup or order on Uber Eats.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "Bop & Roll", "description": "Korean snack bar in Miranda Mall: Korean fried chicken, cup bop, poke bowls, tteokbokki and fish and chips.", "servesCuisine": ["Korean", "Korean fried chicken", "Fish and chips"], "telephone": "+61 490 524 322", "priceRange": "$$", "address": {"@type": "PostalAddress", "streetAddress": "Shop 18, 4-6 Wandella Rd", "addressLocality": "Miranda", "addressRegion": "NSW", "postalCode": "2228", "addressCountry": "AU"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "10:00", "closes": "16:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "10:00", "closes": "17:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "10:00", "closes": "19:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "10:00", "closes": "19:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "10:00", "closes": "19:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "19:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "11:00", "closes": "16:00"}], "sameAs": ["https://www.instagram.com/bopnroll", "https://www.facebook.com/bopandroll"], "hasMenu": "#menu", "acceptsReservations": false}</script>
+
+</head>
+<body>
+
+
+<div class="notice" id="notice" hidden><div class="wrap" id="noticeText"></div></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/logo.png" alt="">Bop &amp; Roll</a>
+    <ul>
+      <li><a href="#deals">Deals</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#seafood">Fish &amp; Chips</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="blog/index.html">Blog</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+    <a class="btn btn-yolk" data-link="uber" href="#" target="_blank" rel="noopener">Order now</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow" data-text="tagline">Korean snack bar · Miranda Mall</p>
+        <h1>Crunchy chicken. <span>Big bowls.</span> Fast.</h1>
+        <p class="lede">Korean fried chicken, cup bop, poke bowls, tteokbokki and proper fish &amp; chips. Call ahead for pickup or get it delivered.</p>
+        <div class="cta">
+          <a class="btn btn-ink" data-link="phone" href="tel:+61490524322">Call for pickup · <span data-text="phone">0490 524 322</span></a>
+          <a class="btn btn-ghost" data-link="uber" href="#" target="_blank" rel="noopener">Order on Uber Eats</a>
+        </div>
+        <div class="status" aria-live="polite"><span class="dot" id="dot"></span><span id="statusText">Open 7 days</span></div>
+      </div>
+      <div class="hero-art">
+        <div class="plate"><img src="img/kfc.jpg" alt="Four plates of Korean fried chicken: spicy, soy garlic, sweet and spicy, and snowy cheese"></div>
+        <div class="sticker"><img src="img/logo.png" alt="Bop &amp; Roll logo"></div>
+        <div class="price-tag" id="heroTag"><div>KFC box<b class="num" id="heroPrice">$34</b></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="strip" aria-hidden="true">
+    <div class="track">
+      <span>Korean Fried Chicken</span><span>Cup Bop</span><span>Poke Bowls</span><span>Tteokbokki</span><span>Fish &amp; Chips</span><span>Dumplings</span><span>Udon</span><span>Loaded Fries</span>
+      <span>Korean Fried Chicken</span><span>Cup Bop</span><span>Poke Bowls</span><span>Tteokbokki</span><span>Fish &amp; Chips</span><span>Dumplings</span><span>Udon</span><span>Loaded Fries</span>
+      <span>Korean Fried Chicken</span><span>Cup Bop</span><span>Poke Bowls</span><span>Tteokbokki</span><span>Fish &amp; Chips</span><span>Dumplings</span><span>Udon</span><span>Loaded Fries</span>
+      <span>Korean Fried Chicken</span><span>Cup Bop</span><span>Poke Bowls</span><span>Tteokbokki</span><span>Fish &amp; Chips</span><span>Dumplings</span><span>Udon</span><span>Loaded Fries</span>
+      <span>Korean Fried Chicken</span><span>Cup Bop</span><span>Poke Bowls</span><span>Tteokbokki</span><span>Fish &amp; Chips</span><span>Dumplings</span><span>Udon</span><span>Loaded Fries</span>
+      <span>Korean Fried Chicken</span><span>Cup Bop</span><span>Poke Bowls</span><span>Tteokbokki</span><span>Fish &amp; Chips</span><span>Dumplings</span><span>Udon</span><span>Loaded Fries</span>
+    </div>
+  </div>
+
+  <section id="deals">
+    <div class="wrap">
+      <div class="sec-head"><h2>Deals</h2><p>Lunch deals for one, and value boxes built for sharing.</p></div>
+      <div id="dealsBody"><p class="loading">Loading deals…</p></div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="wrap">
+      <div class="sec-head"><h2>Menu</h2><p>Prices in AUD. 🌶 marks the spicy ones.<br><span class="updated-inline" id="updatedTop"></span></p></div>
+      <nav class="chips" id="chips" aria-label="Menu sections"></nav>
+      <div class="menu-grid" id="menuBody"><p class="loading">Loading menu…</p></div>
+    </div>
+  </section>
+
+  <section id="seafood">
+    <div class="wrap">
+      <div class="sec-head"><h2>Fish &amp; Chips</h2><img class="fish-photo" src="img/fish.jpg" alt="Battered fish and chips with tartare"></div>
+      <div class="menu-grid" id="seafoodBody"></div>
+      <p class="updated" id="updated"></p>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="wrap">
+      <div class="sec-head"><h2>What people say</h2><p>Ate with us? A quick Google review helps our small team a lot.</p></div>
+      <div id="reviewsBody"></div>
+    </div>
+  </section>
+
+  <section id="photos">
+    <div class="wrap">
+      <div class="sec-head"><h2>Photos</h2><p>Straight from the kitchen.</p></div>
+      <div class="gallery" id="ownPhotos"></div>
+      <div id="googlePhotos" hidden>
+        <div class="photo-sub"><h3>From Google</h3><a data-link="maps" href="#" target="_blank" rel="noopener">See all on Google Maps</a></div>
+        <div class="gallery" id="googleGallery"></div>
+      </div>
+      <div id="instaWrap">
+        <div class="photo-sub"><h3>On Instagram</h3><a data-link="instagram" href="#" target="_blank" rel="noopener">Follow <span data-text="instagramHandle">@bopnroll</span></a></div>
+        <div id="instaFeed"></div>
+      </div>
+      <div id="fbWrap" hidden>
+        <div class="photo-sub"><h3>On Facebook</h3><a data-link="facebook" href="#" target="_blank" rel="noopener">Follow <span data-text="facebookHandle">@bopandroll</span></a></div>
+        <div id="fbFeed"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="blog">
+    <div class="wrap">
+      <div class="sec-head"><h2>From our blog</h2><p><a href="blog/index.html"><b>All posts</b></a></p></div>
+      <div class="post-list"><a class="post-card" href="blog/korean-fried-chicken-miranda.html"><img loading="lazy" src="img/kfc.jpg" alt=""><div><h3>Korean fried chicken in Miranda: 7 flavours</h3><p>Crunchy Korean fried chicken at Bop &amp; Roll, Miranda Mall. Original, Soy Garlic, Sweet &amp; Spicy, Spicy, Volcano, Snowy Cheese and Honey Butter, plus KFC deals.</p><span>Read more</span></div></a><a class="post-card" href="blog/cup-bop-bibimbop-poke-bowl.html"><img loading="lazy" src="img/cupbop.jpg" alt=""><div><h3>Cup bop, bibimbop or poke bowl?</h3><p>Not sure which rice bowl to order at Bop &amp; Roll Miranda? Cup bop, bibimbop and poke bowls explained, with fillings, dressings and add-ons.</p><span>Read more</span></div></a><a class="post-card" href="blog/lunch-deals-miranda.html"><img loading="lazy" src="img/poke.jpg" alt=""><div><h3>Lunch deals in Miranda from $11</h3><p>Cheap lunch in Miranda: $11 katsu curry, teriyaki and bulgogi bops, $14 fried rice and loaded fries, $17 KFC meal deal and an $11 seniors special at Bop &amp; Roll.</p><span>Read more</span></div></a></div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap">
+      <div class="sec-head"><h2>Find us</h2><p data-text="addressNote">Inside Miranda Mall (formerly Parkside Plaza).</p></div>
+      <div class="visit">
+        <div class="card yolk">
+          <h3>Bop &amp; Roll Miranda</h3>
+          <p class="addr" id="addr">Shop 18, 4–6 Wandella Rd<br>Miranda NSW 2228</p>
+          <p class="eyebrow" style="margin:0">Pickup orders</p>
+          <a class="phone num" data-link="phone" href="tel:+61490524322"><span data-text="phone">0490 524 322</span></a>
+          <div class="row">
+            <a class="btn btn-ink" data-link="maps" href="#" target="_blank" rel="noopener">Get directions</a>
+            <button class="btn btn-ghost" type="button" id="copyPhone" style="cursor:pointer;font:inherit;font-weight:700">Copy number</button>
+          </div>
+          <div class="map"><a data-link="maps" href="#" target="_blank" rel="noopener">Open in Google Maps</a><iframe title="Map showing Bop &amp; Roll in Miranda Mall" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Bop+%26+Roll,+Shop+18,+4-6+Wandella+Rd,+Miranda+NSW+2228&amp;z=16&amp;output=embed"></iframe></div>
+        </div>
+        <div class="card">
+          <h3>Opening hours</h3>
+          <table class="hours"><tbody id="hours"></tbody></table>
+          <p class="small" style="margin:14px 0 0" id="hoursNote">Public holiday hours may differ. Check our Instagram or Facebook.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/logo.png" alt="">Bop &amp; Roll</a>
+    <div class="socials">
+      <a data-link="instagram" href="#" target="_blank" rel="noopener"><span data-text="instagramHandle">@bopnroll</span></a>
+      <a data-link="facebook" href="#" target="_blank" rel="noopener"><span data-text="facebookHandle">@bopandroll</span></a>
+      <a data-link="uber" href="#" target="_blank" rel="noopener">Uber Eats</a>
+      <a data-link="review" href="#" target="_blank" rel="noopener">Google reviews</a>
+      <a href="blog/index.html">Blog</a>
+    </div>
+    <p class="small" style="margin:0;color:#a89f90;width:100%">Prices and menu items may change. © <span id="yr">2026</span> Bop &amp; Roll, Miranda.</p>
+  </div>
+</footer>
+
+<div class="sticky-call">
+  <a class="btn btn-yolk" data-link="phone" href="tel:+61490524322">Call to order</a>
+  <a class="btn btn-ghost" data-link="uber" href="#" target="_blank" rel="noopener">Uber Eats</a>
+</div>
+
+<script>
+(function(){
+  var DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var OWN_PHOTOS=[['img/kfc.jpg','Korean fried chicken'],['img/cupbop.jpg','Bulgogi cup bop'],['img/bibimbop.jpg','Bibimbop'],['img/poke.jpg','Salmon poke bowl'],['img/tteok.jpg','Tteokbokki'],['img/fish.jpg','Fish and chips']];
+  var S={};
+
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function money(p){if(typeof p!=='number')return esc(p);return (p%1?p.toFixed(2).replace(/0$/,''):String(p));}
+  function slug(s){return 'm-'+s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
+  function getJSON(u){return fetch(u,{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(u+' '+r.status);return r.json();});}
+
+  // ---------- links and text from settings.json ----------
+  function applySettings(){
+    var reviewUrl=S.googleReviewUrl||(S.googlePlaceId?'https://search.google.com/local/reviews?placeid='+encodeURIComponent(S.googlePlaceId):S.mapsUrl);
+    var links={uber:S.uberEatsUrl,phone:'tel:'+S.phoneLink,maps:S.mapsUrl,instagram:'https://www.instagram.com/'+S.instagram,facebook:'https://www.facebook.com/'+S.facebook,review:reviewUrl};
+    document.querySelectorAll('[data-link]').forEach(function(a){var u=links[a.dataset.link];if(u)a.href=u;});
+    var text={phone:S.phone,tagline:S.tagline,addressNote:S.addressNote,instagramHandle:'@'+S.instagram,facebookHandle:'@'+S.facebook};
+    document.querySelectorAll('[data-text]').forEach(function(el){var t=text[el.dataset.text];if(t)el.textContent=t;});
+    document.getElementById('addr').innerHTML=S.address.map(esc).join('<br>');
+    if(S.announcement){document.getElementById('noticeText').textContent=S.announcement;document.getElementById('notice').hidden=false;}
+  }
+
+  // ---------- hours ----------
+  function mins(t){var p=t.split(':');return (+p[0])*60+(+p[1]||0);}
+  function fmt(m){var h=Math.floor(m/60),mm=m%60,ap=h>=12?'pm':'am';h=h%12||12;return h+(mm?':'+String(mm).padStart(2,'0'):'')+' '+ap;}
+  function range(v){if(!v||/closed/i.test(v))return null;var p=v.split('-');return [mins(p[0]),mins(p[1])];}
+  function sydneyNow(){
+    try{var o={};new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Sydney',year:'numeric',month:'2-digit',day:'2-digit',weekday:'long',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()).forEach(function(p){o[p.type]=p.value;});
+      return {day:o.weekday,date:o.year+'-'+o.month+'-'+o.day,m:(parseInt(o.hour,10)%24)*60+parseInt(o.minute,10)};}
+    catch(e){var n=new Date();return {day:DAYS[n.getDay()],date:n.toISOString().slice(0,10),m:n.getHours()*60+n.getMinutes()};}
+  }
+  function hoursFor(date,day){
+    var sp=(S.specialHours||[]).filter(function(x){return x.date===date;})[0];
+    if(sp){if(/closed/i.test(sp.hours))return {closed:true,special:sp};if(/open/i.test(sp.hours))return {r:range(S.hours[day]),special:sp};return {r:range(sp.hours),special:sp};}
+    return {r:range(S.hours[day])};
+  }
+  function addDays(date,n){var d=new Date(date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return {date:d.toISOString().slice(0,10),day:DAYS[d.getUTCDay()]};}
+  function renderHours(){
+    var t=sydneyNow(),rows='';
+    ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'].forEach(function(d){
+      var r=range(S.hours[d]);rows+='<tr class="'+(d===t.day?'today':'')+'"><td>'+d+'</td><td>'+(r?fmt(r[0])+' – '+fmt(r[1]):'Closed')+'</td></tr>';});
+    var upcoming=(S.specialHours||[]).filter(function(x){return x.date>=t.date;}).sort(function(a,b){return a.date<b.date?-1:1;}).slice(0,4);
+    upcoming.forEach(function(x){var r=/closed/i.test(x.hours)?null:(/open/i.test(x.hours)?'Open':(function(){var q=range(x.hours);return fmt(q[0])+' – '+fmt(q[1]);})());
+      rows+='<tr class="special"><td>'+esc(x.label)+'</td><td>'+(r||'Closed')+'</td></tr>';});
+    document.getElementById('hours').innerHTML=rows;
+    var closedSoon=upcoming.filter(function(x){return /closed/i.test(x.hours);});
+    if(!S.announcement&&closedSoon.length){document.getElementById('noticeText').innerHTML='<b>Holiday hours</b> <span>Closed '+closedSoon.map(function(x){return esc(x.label);}).join(', ')+'. Full hours below.</span>';document.getElementById('notice').hidden=false;}
+    // open-now badge
+    var h=hoursFor(t.date,t.day),dot=document.getElementById('dot'),txt=document.getElementById('statusText');
+    if(!h.closed&&h.r&&t.m>=h.r[0]&&t.m<h.r[1]){dot.className='dot';txt.textContent='Open now · until '+fmt(h.r[1]);return;}
+    dot.className='dot closed';
+    if(!h.closed&&h.r&&t.m<h.r[0]){txt.textContent='Closed now · opens '+fmt(h.r[0])+' today';return;}
+    for(var i=1;i<8;i++){var n=addDays(t.date,i),nh=hoursFor(n.date,n.day);if(!nh.closed&&nh.r){txt.textContent='Closed now · opens '+(i===1?'tomorrow ':n.day+' ')+fmt(nh.r[0]);return;}}
+    txt.textContent='Closed now';
+  }
+
+  // ---------- menu from menu.json ----------
+  function itemRow(it){
+    var f=it.flags||[],add=f.indexOf('addon')>-1;
+    var mark=(f.indexOf('extra-spicy')>-1?'<span class="flag">🌶🌶</span>':f.indexOf('spicy')>-1?'<span class="flag">🌶</span>':'')+(f.indexOf('veg')>-1?'<span class="veg" title="Vegetarian">V</span>':'');
+    var price=typeof it.price==='number'?(add?'+':'')+money(it.price):esc(it.price);
+    return '<li class="'+(add?'add':'')+'"><span class="n">'+esc(it.name)+mark+(it.details.length?'<small>'+it.details.map(esc).join('. ')+'</small>':'')+'</span><span class="p">'+price+'</span></li>';
+  }
+  function catHtml(s,withPhoto){
+    var head=(withPhoto&&s.photo)?'<div class="cat-head"><img src="'+esc(s.photo)+'" alt=""><div><h3>'+esc(s.title)+'</h3>'+(s.note?'<p class="note">'+esc(s.note)+'</p>':'')+'</div></div>'
+      :'<h3>'+esc(s.title.replace(/^Fish & Chips: /,''))+'</h3>'+(s.note?'<p class="note">'+esc(s.note)+'</p>':'');
+    return '<div class="cat" id="'+slug(s.title)+'">'+head+'<ul class="items">'+s.items.map(itemRow).join('')+'</ul></div>';
+  }
+  function renderMenu(m){
+    var deals=m.sections.filter(function(s){return s.group==='deals';});
+    document.getElementById('dealsBody').innerHTML=deals.map(function(s){
+      return '<h3 class="eyebrow group-label">'+esc(s.title)+'</h3><div class="deal-grid">'+s.items.map(function(it){
+        var tag=/lunch/i.test(s.title)?'<span class="tag lunch">Lunch</span>':'<span class="tag">Value</span>';
+        return '<article class="deal">'+tag+'<h3>'+esc(it.name)+'</h3>'+(it.details.length?'<ul class="details">'+it.details.map(function(d){return '<li>'+esc(d)+'</li>';}).join('')+'</ul>':'')+'<div class="price num">'+(typeof it.price==='number'?'$'+money(it.price):esc(it.price))+'</div></article>';
+      }).join('')+'</div>';}).join('');
+    var menu=m.sections.filter(function(s){return s.group==='menu';});
+    document.getElementById('menuBody').innerHTML=menu.map(function(s){return catHtml(s,true);}).join('');
+    document.getElementById('chips').innerHTML=menu.map(function(s){return '<a href="#'+slug(s.title)+'">'+esc(s.title)+'</a>';}).join('')+'<a href="#seafood">Fish &amp; Chips</a>';
+    document.getElementById('seafoodBody').innerHTML=m.sections.filter(function(s){return s.group==='seafood';}).map(function(s){return catHtml(s,false);}).join('');
+    var kfc=m.sections.filter(function(s){return /fried chicken/i.test(s.title);})[0];
+    if(kfc&&typeof kfc.items[0].price==='number')document.getElementById('heroPrice').textContent='$'+money(kfc.items[0].price);
+    try{var ud=new Date(m.updated).toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric',timeZone:'Australia/Sydney'});document.getElementById('updated').textContent='Prices last updated '+ud+'.';document.getElementById('updatedTop').textContent='Prices last updated '+ud+'.';}catch(e){}
+  }
+
+  // ---------- Google reviews and photos (optional, needs googlePlaceId + googleApiKey) ----------
+  function reviewFallback(){
+    document.getElementById('reviewsBody').innerHTML='<div class="review-cta">'
+      +'<div class="card"><h3>Read our reviews</h3><p>See what Miranda thinks of our KFC and bowls on Google.</p><a class="btn btn-ink" href="'+esc(S.mapsUrl)+'" target="_blank" rel="noopener">Read reviews on Google</a></div>'
+      +'<div class="card"><h3>Leave a review</h3><p>Loved your meal? Tell people about it. It takes a minute.</p><a class="btn btn-ghost" href="'+esc(document.querySelector('[data-link=review]').href)+'" target="_blank" rel="noopener">Write a Google review</a></div></div>';
+  }
+  function stars(n){var r=Math.round(n);return '★★★★★'.slice(0,r)+'☆☆☆☆☆'.slice(0,5-r);}
+  function loadGoogle(){
+    if(!S.googlePlaceId||!S.googleApiKey){reviewFallback();return;}
+    fetch('https://places.googleapis.com/v1/places/'+encodeURIComponent(S.googlePlaceId)+'?languageCode=en',{headers:{'X-Goog-Api-Key':S.googleApiKey,'X-Goog-FieldMask':'rating,userRatingCount,reviews,photos,googleMapsUri'}})
+    .then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(p){
+      var revs=(p.reviews||[]).filter(function(r){return r.rating>=4&&r.text;}).slice(0,3);
+      var reviewLink=document.querySelector('[data-link=review]').href;
+      document.getElementById('reviewsBody').innerHTML='<div class="rating"><span class="big num">'+(p.rating||0).toFixed(1)+'</span><div><div class="stars" aria-label="'+p.rating+' out of 5">'+stars(p.rating||0)+'</div><div>'+(p.userRatingCount||0)+' Google reviews</div></div><div class="row" style="margin:0 0 0 auto"><a class="btn btn-ink" href="'+esc(p.googleMapsUri||S.mapsUrl)+'" target="_blank" rel="noopener">Read all</a><a class="btn btn-ghost" href="'+esc(reviewLink)+'" target="_blank" rel="noopener">Write a review</a></div></div>'
+        +'<div class="review-grid">'+revs.map(function(r){var a=r.authorAttribution||{};return '<article class="review"><div class="stars">'+stars(r.rating)+'</div><p>'+esc(r.text.text)+'</p><div class="who"><a href="'+esc(a.uri||'#')+'" target="_blank" rel="noopener">'+esc(a.displayName||'Google user')+'</a> <span class="when">· '+esc(r.relativePublishTimeDescription||'')+'</span></div></article>';}).join('')+'</div><p class="attrib">Reviews from Google</p>';
+      var ph=(p.photos||[]).slice(0,8);
+      if(ph.length){document.getElementById('googleGallery').innerHTML=ph.map(function(x){var a=(x.authorAttributions||[])[0]||{};return '<a href="'+esc(x.googleMapsUri||p.googleMapsUri||S.mapsUrl)+'" target="_blank" rel="noopener"><img loading="lazy" src="https://places.googleapis.com/v1/'+x.name+'/media?maxWidthPx=500&key='+encodeURIComponent(S.googleApiKey)+'" alt="Photo of Bop &amp; Roll'+(a.displayName?' by '+esc(a.displayName):'')+'"></a>';}).join('');document.getElementById('googlePhotos').hidden=false;}
+    }).catch(reviewFallback);
+  }
+
+  // ---------- photos and Instagram ----------
+  function renderPhotos(){
+    document.getElementById('ownPhotos').innerHTML=OWN_PHOTOS.map(function(p){return '<figure><img loading="lazy" src="'+p[0]+'" alt="'+esc(p[1])+'"><figcaption>'+esc(p[1])+'</figcaption></figure>';}).join('');
+    var box=document.getElementById('instaFeed');
+    if(S.instagramWidgetId){
+      var s=document.createElement('script');s.type='module';s.src='https://w.behold.so/widget.js';document.head.appendChild(s);
+      var w=document.createElement('behold-widget');w.setAttribute('feed-id',S.instagramWidgetId);box.appendChild(w);
+    }
+    box.insertAdjacentHTML('beforeend','<p style="margin:16px 0 0"><a class="btn btn-ink" href="https://www.instagram.com/'+esc(S.instagram)+'" target="_blank" rel="noopener">See our latest posts on Instagram</a></p>');
+  }
+
+  function renderFacebook(){
+    if(!S.facebookFeed)return;
+    var u='https://www.facebook.com/plugins/page.php?href='+encodeURIComponent('https://www.facebook.com/'+S.facebook)+'&tabs=timeline&width=500&height=560&small_header=true&adapt_container_width=true&hide_cover=false';
+    var link='https://www.facebook.com/'+esc(S.facebook);
+    document.getElementById('fbFeed').innerHTML='<div class="fb-grid"><div class="fb-frame"><div class="fb-fallback"><p>Our latest Facebook posts show here.</p><a class="btn btn-ink" href="'+link+'" target="_blank" rel="noopener">Open our Facebook page</a></div><iframe title="Bop &amp; Roll on Facebook" src="'+u+'" width="500" height="560" scrolling="no" frameborder="0" loading="lazy" allow="encrypted-media"></iframe></div>'
+      +'<div class="card fb-card"><h3>Follow us on Facebook</h3><p>New deals, holiday hours and specials go up on our page first.</p><a class="btn btn-ink" href="'+link+'" target="_blank" rel="noopener">Follow @'+esc(S.facebook)+'</a></div></div>';
+    document.getElementById('fbWrap').hidden=false;
+  }
+
+  function copyPhone(){
+    var cp=document.getElementById('copyPhone');
+    cp.addEventListener('click',function(){
+      var done=function(){cp.textContent='Copied';setTimeout(function(){cp.textContent='Copy number';},1800);};
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(S.phone).then(done,function(){cp.textContent=S.phone;});else cp.textContent=S.phone;
+    });
+  }
+
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  getJSON('settings.json').then(function(s){
+    S=s;applySettings();renderHours();setInterval(renderHours,60000);renderPhotos();renderFacebook();loadGoogle();copyPhone();
+  }).catch(function(e){console.error(e);});
+  getJSON('menu.json').then(renderMenu).catch(function(){document.getElementById('menuBody').innerHTML='<p class="loading">Menu could not load. Call us on 0490 524 322.</p>';});
+})();
+</script>
+</body>
 </html>

@@ -1,0 +1,667 @@
+{
+  "updated": "2026-12-27T10:15:27.691Z",
+  "source": "saved Square catalog",
+  "sections": [
+    {
+      "title": "Lunch deals",
+      "group": "deals",
+      "note": "Lunch deals for one",
+      "photo": "",
+      "items": [
+        {
+          "name": "KFC Meal Deal",
+          "details": [
+            "Spicy or Soy Garlic KFC",
+            "Chips",
+            "Can or water"
+          ],
+          "price": 17,
+          "flags": []
+        },
+        {
+          "name": "Loaded Fries",
+          "details": [
+            "Crispy KFC, Bulgogi Beef or Cheesy Onion",
+            "Add cheese, bacon or jalapeño +$1 each"
+          ],
+          "price": 14,
+          "flags": []
+        },
+        {
+          "name": "Chicken Katsu Curry Bop",
+          "details": [
+            "Crumbed chicken katsu with curry and rice"
+          ],
+          "price": 11,
+          "flags": []
+        },
+        {
+          "name": "Teriyaki Chicken Bop",
+          "details": [
+            "Teriyaki chicken on rice"
+          ],
+          "price": 11,
+          "flags": []
+        },
+        {
+          "name": "Bulgogi Beef Bop",
+          "details": [
+            "Bulgogi beef on rice"
+          ],
+          "price": 11,
+          "flags": []
+        },
+        {
+          "name": "Chicken or Egg Fried Rice",
+          "details": [
+            "Lunch special"
+          ],
+          "price": 14,
+          "flags": []
+        },
+        {
+          "name": "Senior Special",
+          "details": [
+            "4 fish cocktails + chips",
+            "or 2 potato scallops, 2 prawn cutlets + 1 crab claw"
+          ],
+          "price": 11,
+          "flags": []
+        }
+      ]
+    },
+    {
+      "title": "Value deals",
+      "group": "deals",
+      "note": "Value boxes built for sharing",
+      "photo": "",
+      "items": [
+        {
+          "name": "KFC Deal No. 1",
+          "details": [
+            "1 KFC box",
+            "2 cans or water"
+          ],
+          "price": 40,
+          "flags": []
+        },
+        {
+          "name": "KFC Deal No. 2",
+          "details": [
+            "1 KFC box",
+            "1 regular chips"
+          ],
+          "price": 40,
+          "flags": []
+        },
+        {
+          "name": "Family Feast No. 1",
+          "details": [
+            "1 KFC box",
+            "1 large chips",
+            "1 steamed rice",
+            "6 vegetable gyozas"
+          ],
+          "price": 54,
+          "flags": []
+        },
+        {
+          "name": "Family Feast No. 2",
+          "details": [
+            "1 KFC box",
+            "1 tteokbokki",
+            "1 steamed rice"
+          ],
+          "price": 54,
+          "flags": []
+        }
+      ]
+    },
+    {
+      "title": "Korean Fried Chicken",
+      "group": "menu",
+      "note": "Full box, pick your flavour",
+      "photo": "img/kfc.jpg",
+      "items": [
+        {
+          "name": "Original",
+          "details": [],
+          "price": 34,
+          "flags": []
+        },
+        {
+          "name": "Soy Garlic",
+          "details": [],
+          "price": 36,
+          "flags": []
+        },
+        {
+          "name": "Sweet & Spicy",
+          "details": [],
+          "price": 36,
+          "flags": []
+        },
+        {
+          "name": "Spicy",
+          "details": [],
+          "price": 36,
+          "flags": [
+            "spicy"
+          ]
+        },
+        {
+          "name": "Volcano",
+          "details": [],
+          "price": 36,
+          "flags": [
+            "extra-spicy"
+          ]
+        },
+        {
+          "name": "Snowy Cheese",
+          "details": [],
+          "price": 36,
+          "flags": []
+        },
+        {
+          "name": "Honey Butter",
+          "details": [],
+          "price": 36,
+          "flags": []
+        },
+        {
+          "name": "Drumettes",
+          "details": [
+            "5 for $10"
+          ],
+          "price": "2 for $5",
+          "flags": []
+        }
+      ]
+    },
+    {
+      "title": "Cup Bop",
+      "group": "menu",
+      "note": "Rice bowl with salad and sauce",
+      "photo": "img/cupbop.jpg",
+      "items": [
+        {
+          "name": "Wagyu Beef",
+          "details": [],
+          "price": 18,
+          "flags": []
+        },
+        {
+          "name": "Teriyaki Chicken",
+          "details": [],
+          "price": 18,
+          "flags": []
+        },
+        {
+          "name": "Korean Fried Chicken",
+          "details": [
+            "Soy Garlic or Spicy"
+          ],
+          "price": 18,
+          "flags": []
+        },
+        {
+          "name": "+ Egg",
+          "details": [],
+          "price": 3,
+          "flags": [
+            "addon"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Bibimbop",
+      "group": "menu",
+      "note": "Mixed vegetables on rice",
+      "photo": "img/bibimbop.jpg",
+      "items": [
+        {
+          "name": "Bibimbop",
+          "details": [],
+          "price": 18,
+          "flags": []
+        },
+        {
+          "name": "+ Wagyu Beef or Teriyaki Chicken",
+          "details": [],
+          "price": 5,
+          "flags": [
+            "addon"
+          ]
+        },
+        {
+          "name": "+ Egg",
+          "details": [],
+          "price": 3,
+          "flags": [
+            "addon"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Poke Bowl",
+      "group": "menu",
+      "note": "Dressings: Chilli Mayo, Garlic Mayo, Korean BBQ, Honey Mustard, Roasted Sesame, Balsamic Vinaigrette, Yuzu",
+      "photo": "img/poke.jpg",
+      "items": [
+        {
+          "name": "Beef / Chicken / Tofu",
+          "details": [],
+          "price": 20,
+          "flags": []
+        },
+        {
+          "name": "Korean Fried Chicken",
+          "details": [
+            "Soy Garlic or Spicy"
+          ],
+          "price": 22,
+          "flags": []
+        },
+        {
+          "name": "Crumbed Prawns",
+          "details": [],
+          "price": 22,
+          "flags": []
+        },
+        {
+          "name": "Fresh Salmon",
+          "details": [],
+          "price": 24,
+          "flags": []
+        },
+        {
+          "name": "Grilled Teriyaki Salmon",
+          "details": [],
+          "price": 24,
+          "flags": []
+        },
+        {
+          "name": "+ Avocado",
+          "details": [],
+          "price": 3,
+          "flags": [
+            "addon"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Tteokbokki",
+      "group": "menu",
+      "note": "",
+      "photo": "img/tteok.jpg",
+      "items": [
+        {
+          "name": "Tteokbokki",
+          "details": [
+            "Rice cake, fish cake and egg in spicy sauce"
+          ],
+          "price": 22,
+          "flags": [
+            "spicy"
+          ]
+        },
+        {
+          "name": "+ Extra boiled egg",
+          "details": [],
+          "price": 3,
+          "flags": [
+            "addon"
+          ]
+        },
+        {
+          "name": "+ Gyoza (6 pcs)",
+          "details": [],
+          "price": 6,
+          "flags": [
+            "addon"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Stir-Fried Yakisoba / Udon",
+      "group": "menu",
+      "note": "",
+      "photo": "",
+      "items": [
+        {
+          "name": "Beef / Chicken / Tofu",
+          "details": [],
+          "price": 21,
+          "flags": []
+        },
+        {
+          "name": "Prawn",
+          "details": [],
+          "price": 24,
+          "flags": []
+        }
+      ]
+    },
+    {
+      "title": "Soups",
+      "group": "menu",
+      "note": "",
+      "photo": "",
+      "items": [
+        {
+          "name": "Dumpling Soup",
+          "details": [
+            "Pork, Vegetable or Kimchi"
+          ],
+          "price": 18,
+          "flags": []
+        },
+        {
+          "name": "Udon Noodle Soup, Plain",
+          "details": [],
+          "price": 14,
+          "flags": [
+            "veg"
+          ]
+        },
+        {
+          "name": "Udon Noodle Soup",
+          "details": [
+            "Chicken, Kimchi or Prawn"
+          ],
+          "price": 18,
+          "flags": []
+        },
+        {
+          "name": "+ Egg (any soup)",
+          "details": [],
+          "price": 3,
+          "flags": [
+            "addon"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Curry Bop",
+      "group": "menu",
+      "note": "",
+      "photo": "",
+      "items": [
+        {
+          "name": "Vegetable",
+          "details": [],
+          "price": 16,
+          "flags": []
+        },
+        {
+          "name": "Crumbed Prawn / Katsu",
+          "details": [],
+          "price": 22,
+          "flags": []
+        }
+      ]
+    },
+    {
+      "title": "Dumplings & Snacks",
+      "group": "menu",
+      "note": "",
+      "photo": "",
+      "items": [
+        {
+          "name": "Dumplings",
+          "details": [
+            "Pork, Kimchi or Vegetable"
+          ],
+          "price": 13,
+          "flags": []
+        },
+        {
+          "name": "Spring Rolls",
+          "details": [],
+          "price": 8,
+          "flags": [
+            "veg"
+          ]
+        },
+        {
+          "name": "Crumbed Prawns",
+          "details": [],
+          "price": 8,
+          "flags": []
+        },
+        {
+          "name": "Prawn Gyozas",
+          "details": [
+            "4 pieces"
+          ],
+          "price": 8,
+          "flags": []
+        },
+        {
+          "name": "Veggie Gyozas",
+          "details": [
+            "8 pieces"
+          ],
+          "price": 8,
+          "flags": [
+            "veg"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Chips & Salads",
+      "group": "menu",
+      "note": "",
+      "photo": "",
+      "items": [
+        {
+          "name": "Hot Chips, Small",
+          "details": [],
+          "price": 6.5,
+          "flags": []
+        },
+        {
+          "name": "Hot Chips, Large",
+          "details": [],
+          "price": 11,
+          "flags": []
+        },
+        {
+          "name": "Hot Chips, Family",
+          "details": [],
+          "price": 17,
+          "flags": []
+        },
+        {
+          "name": "Garden Salad",
+          "details": [],
+          "price": 10,
+          "flags": []
+        },
+        {
+          "name": "Greek Salad",
+          "details": [],
+          "price": 10,
+          "flags": []
+        }
+      ]
+    },
+    {
+      "title": "Fish & Chips: Meal for One",
+      "group": "seafood",
+      "note": "",
+      "photo": "",
+      "items": [
+        {
+          "name": "Fish Cocktail Pack",
+          "details": [
+            "6 fish cocktails with chips or salad"
+          ],
+          "price": 16.8,
+          "flags": []
+        },
+        {
+          "name": "Calamari Pack",
+          "details": [
+            "6 calamari rings with chips or salad"
+          ],
+          "price": 16.8,
+          "flags": []
+        },
+        {
+          "name": "Battered Fish Pack",
+          "details": [
+            "With chips or salad"
+          ],
+          "price": 16.8,
+          "flags": []
+        },
+        {
+          "name": "Grilled Fish Pack",
+          "details": [
+            "With chips or salad"
+          ],
+          "price": 16.8,
+          "flags": []
+        },
+        {
+          "name": "Crumbed Fish Pack",
+          "details": [
+            "With chips or salad"
+          ],
+          "price": 16.8,
+          "flags": []
+        },
+        {
+          "name": "Prawn Pack",
+          "details": [
+            "2 prawn skewers with chips or salad"
+          ],
+          "price": 19,
+          "flags": []
+        }
+      ]
+    },
+    {
+      "title": "Fish & Chips: Value Packs",
+      "group": "seafood",
+      "note": "",
+      "photo": "",
+      "items": [
+        {
+          "name": "Seafood Basket",
+          "details": [
+            "4 fish cocktails, 2 calamari rings, 1 prawn cutlet, chips. Add garden salad +$4"
+          ],
+          "price": 19,
+          "flags": []
+        },
+        {
+          "name": "Platter for Two",
+          "details": [
+            "2 fish fillets, 4 calamari rings, 2 prawn cutlets, chips and garden salad"
+          ],
+          "price": 38,
+          "flags": []
+        },
+        {
+          "name": "Cocktail Calamari Pack",
+          "details": [
+            "10 fish cocktails, 10 calamari rings"
+          ],
+          "price": 36,
+          "flags": []
+        },
+        {
+          "name": "Family Pack",
+          "details": [
+            "2 fish fillets, 6 fish cocktails, 6 calamari rings, 4 prawn cutlets, 2 crab claws, large chips and garden salad"
+          ],
+          "price": 65,
+          "flags": []
+        }
+      ]
+    },
+    {
+      "title": "Fish & Chips: Gourmet",
+      "group": "seafood",
+      "note": "",
+      "photo": "",
+      "items": [
+        {
+          "name": "Grilled Box",
+          "details": [
+            "1 fish, 1 prawn skewer, 4 calamari rings, chips and salad"
+          ],
+          "price": 26,
+          "flags": []
+        },
+        {
+          "name": "Salmon Pack",
+          "details": [
+            "Grilled salmon, chips and salad"
+          ],
+          "price": 24,
+          "flags": []
+        },
+        {
+          "name": "Barramundi Pack",
+          "details": [
+            "Grilled barra, chips and salad"
+          ],
+          "price": 24,
+          "flags": []
+        }
+      ]
+    },
+    {
+      "title": "Fish & Chips: Snacks & Kids",
+      "group": "seafood",
+      "note": "",
+      "photo": "",
+      "items": [
+        {
+          "name": "Fish Cocktail, Calamari Ring or Potato Scallop",
+          "details": [
+            "Each, minimum 3"
+          ],
+          "price": 1.9,
+          "flags": []
+        },
+        {
+          "name": "Prawn Cutlet, Crab Claw or Crab Stick",
+          "details": [
+            "Each"
+          ],
+          "price": 2.5,
+          "flags": []
+        },
+        {
+          "name": "Mozzarella Sticks (5)",
+          "details": [],
+          "price": 10,
+          "flags": []
+        },
+        {
+          "name": "Kids: 6 Chicken Nuggets + Chips",
+          "details": [],
+          "price": 10,
+          "flags": []
+        },
+        {
+          "name": "Kids: 3 Fish Cocktails + Chips",
+          "details": [],
+          "price": 10,
+          "flags": []
+        }
+      ]
+    }
+  ]
+}

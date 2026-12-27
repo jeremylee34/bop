@@ -1,0 +1,72 @@
+section,square_item,square_variation,name,details,price,flags
+Lunch deals,KFC Meal Deal,Soy KFC,KFC Meal Deal,Spicy or Soy Garlic KFC | Chips | Can or water,,
+Lunch deals,Loaded Fries,Korean Fried Chicken,Loaded Fries,"Crispy KFC, Bulgogi Beef or Cheesy Onion | Add cheese, bacon or jalapeño +$1 each",,
+Lunch deals,Lunch Specials,Katsu Curry,Chicken Katsu Curry Bop,Crumbed chicken katsu with curry and rice,,
+Lunch deals,Lunch Specials,Teriyaki Chicken lunch,Teriyaki Chicken Bop,Teriyaki chicken on rice,,
+Lunch deals,Lunch Specials,Beef bop lunch,Bulgogi Beef Bop,Bulgogi beef on rice,,
+Lunch deals,,,Chicken or Egg Fried Rice,Lunch special,14,
+Lunch deals,Seniors & Kids,Sen 4 Fish Cocktails + Chips,Senior Special,"4 fish cocktails + chips | or 2 potato scallops, 2 prawn cutlets + 1 crab claw",,
+Value deals,KFC Value Deals,KFC #1,KFC Deal No. 1,1 KFC box | 2 cans or water,,
+Value deals,KFC Value Deals,KFC #2,KFC Deal No. 2,1 KFC box | 1 regular chips,,
+Value deals,KFC Value Deals,Family Feast #1,Family Feast No. 1,1 KFC box | 1 large chips | 1 steamed rice | 6 vegetable gyozas,,
+Value deals,KFC Value Deals,Family Feast #2,Family Feast No. 2,1 KFC box | 1 tteokbokki | 1 steamed rice,,
+Korean Fried Chicken,KFC (box),Original,Original,,,
+Korean Fried Chicken,KFC (box),Soy Garlic,Soy Garlic,,,
+Korean Fried Chicken,KFC (box),Sweet & Spicy,Sweet & Spicy,,,
+Korean Fried Chicken,KFC (box),Spicy,Spicy,,,spicy
+Korean Fried Chicken,KFC (box),Volcano,Volcano,,,extra-spicy
+Korean Fried Chicken,KFC (box),Snowy Cheese,Snowy Cheese,,,
+Korean Fried Chicken,KFC (box),Honey Butter,Honey Butter,,,
+Korean Fried Chicken,,,Drumettes,5 for $10,2 for $5,
+Cup Bop,Cup Bop,Beef (Bulgogi),Wagyu Beef,,,
+Cup Bop,Cup Bop,Chicken (Teriyaki),Teriyaki Chicken,,,
+Cup Bop,KFC Bop,Soy Garlic,Korean Fried Chicken,Soy Garlic or Spicy,,
+Cup Bop,,,+ Egg,,3,addon
+Bibimbop,Bibimbop,,Bibimbop,,,
+Bibimbop,,,+ Wagyu Beef or Teriyaki Chicken,,5,addon
+Bibimbop,,,+ Egg,,3,addon
+Poke Bowl,Poke Bowl,Beef (Bulgogi),Beef / Chicken / Tofu,,,
+Poke Bowl,Poke Bowl,Soy Garlic KFC,Korean Fried Chicken,Soy Garlic or Spicy,,
+Poke Bowl,Poke Bowl,Crumbed Prawns,Crumbed Prawns,,,
+Poke Bowl,Poke Bowl,Fresh Salmon,Fresh Salmon,,,
+Poke Bowl,Poke Bowl,Grilled Teriyaki Salmon,Grilled Teriyaki Salmon,,,
+Poke Bowl,,,+ Avocado,,3,addon
+Tteokbokki,Tteokbeokki,Regular,Tteokbokki,"Rice cake, fish cake and egg in spicy sauce",,spicy
+Tteokbokki,,,+ Extra boiled egg,,3,addon
+Tteokbokki,,,+ Gyoza (6 pcs),,6,addon
+Stir-Fried Yakisoba / Udon,Yakisoba,Beef,Beef / Chicken / Tofu,,,
+Stir-Fried Yakisoba / Udon,Yakisoba,Prawn,Prawn,,,
+Soups,Dumpling Soup,Pork,Dumpling Soup,"Pork, Vegetable or Kimchi",,
+Soups,Udon Soup,Plain,"Udon Noodle Soup, Plain",,,veg
+Soups,Udon Soup,Teriyaki Chicken,Udon Noodle Soup,"Chicken, Kimchi or Prawn",,
+Soups,,,+ Egg (any soup),,3,addon
+Curry Bop,Cup Bop,Veg Curry,Vegetable,,,
+Curry Bop,Cup Bop,Katsu Curry,Crumbed Prawn / Katsu,,,
+Dumplings & Snacks,Steamed Dumplings,Pork,Dumplings,"Pork, Kimchi or Vegetable",,
+Dumplings & Snacks,Sides,Vege Spring Rolls,Spring Rolls,,,veg
+Dumplings & Snacks,Sides,Crumbed Prawns,Crumbed Prawns,,,
+Dumplings & Snacks,Sides,Prawn Gyozas,Prawn Gyozas,4 pieces,,
+Dumplings & Snacks,Sides,Veggie Gyozas,Veggie Gyozas,8 pieces,,veg
+Chips & Salads,Hot Chips,Small,"Hot Chips, Small",,,
+Chips & Salads,Hot Chips,Large,"Hot Chips, Large",,,
+Chips & Salads,Hot Chips,Family,"Hot Chips, Family",,,
+Chips & Salads,Salad,Garden Salad,Garden Salad,,,
+Chips & Salads,Salad,Greek Salad,Greek Salad,,,
+Fish & Chips: Meal for One,Fish and Chips,Fish cocktail pack,Fish Cocktail Pack,6 fish cocktails with chips or salad,,
+Fish & Chips: Meal for One,Fish and Chips,Calamari pack,Calamari Pack,6 calamari rings with chips or salad,,
+Fish & Chips: Meal for One,Fish and Chips,Battered fish pack,Battered Fish Pack,With chips or salad,,
+Fish & Chips: Meal for One,Fish and Chips,Grilled fish pack,Grilled Fish Pack,With chips or salad,,
+Fish & Chips: Meal for One,Fish and Chips,Crumbed fish pack,Crumbed Fish Pack,With chips or salad,,
+Fish & Chips: Meal for One,Fish and Chips,Prawn Pack,Prawn Pack,2 prawn skewers with chips or salad,,
+Fish & Chips: Value Packs,Fish and Chips,Seafood Basket,Seafood Basket,"4 fish cocktails, 2 calamari rings, 1 prawn cutlet, chips. Add garden salad +$4",,
+Fish & Chips: Value Packs,Fish & Chips & Salad,Platter for Two,Platter for Two,"2 fish fillets, 4 calamari rings, 2 prawn cutlets, chips and garden salad",,
+Fish & Chips: Value Packs,Fish Only,10 Fish Cocktails & 10 Calamari Rings,Cocktail Calamari Pack,"10 fish cocktails, 10 calamari rings",,
+Fish & Chips: Value Packs,Fish & Chips & Salad,Family Pack,Family Pack,"2 fish fillets, 6 fish cocktails, 6 calamari rings, 4 prawn cutlets, 2 crab claws, large chips and garden salad",,
+Fish & Chips: Gourmet,Grilled Box,Regular,Grilled Box,"1 fish, 1 prawn skewer, 4 calamari rings, chips and salad",,
+Fish & Chips: Gourmet,Gourmet Fish,Salmon Pack,Salmon Pack,"Grilled salmon, chips and salad",,
+Fish & Chips: Gourmet,Gourmet Fish,Barramundi Pack,Barramundi Pack,"Grilled barra, chips and salad",,
+Fish & Chips: Snacks & Kids,Sea Snacks,Fish Cocktail,"Fish Cocktail, Calamari Ring or Potato Scallop","Each, minimum 3",,
+Fish & Chips: Snacks & Kids,Sea Snacks,Prawn Cutlet,"Prawn Cutlet, Crab Claw or Crab Stick",Each,,
+Fish & Chips: Snacks & Kids,Sea Snacks,Mozzarella Sticks (5),Mozzarella Sticks (5),,,
+Fish & Chips: Snacks & Kids,Kids Packs,6 Chicken Nugget,Kids: 6 Chicken Nuggets + Chips,,,
+Fish & Chips: Snacks & Kids,Kids Packs,3 Fish Cocktail,Kids: 3 Fish Cocktails + Chips,,,

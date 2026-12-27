@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jeremylee34.github.io/bop/sitemap.xml
