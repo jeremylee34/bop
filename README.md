@@ -67,7 +67,7 @@ Posts quote prices from December 2026 and point readers to the home page menu fo
 
 ## Before going live: search engines
 
-1. In `sitemap.xml` and `robots.txt`, replace `https://jeremylee34.github.io/bop/` with your real address once you have one, e.g. `www.bopandroll.com.au`.
+1. In `sitemap.xml` and `robots.txt`, replace `https://bopandroll.online/` if the address changes (e.g. to bopandroll.com.au).
 2. Add the site to Google Search Console and submit `sitemap.xml`.
 3. Put the website address in your Google Business Profile, Instagram bio and Facebook page.
 
