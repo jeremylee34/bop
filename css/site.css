@@ -293,3 +293,7 @@ a.fb-card::before{content:none;display:none}
 .rating-pill strong{font-size:1.15rem;color:var(--yolk)}
 .rating-pill .stars{color:#FFC21A;letter-spacing:1px}
 @media(max-width:420px){.rating-pill{font-size:.86rem;gap:7px}.rating-pill .stars{letter-spacing:0}}
+/* clean round logo: the image is already a transparent circle, so the ring comes from CSS only */
+.sticker{transform:none;padding:3%;box-sizing:border-box;box-shadow:6px 6px 0 var(--ink)}
+.sticker img{display:block;border-radius:0}
+.brand img{border-radius:50%;background:#fff}
