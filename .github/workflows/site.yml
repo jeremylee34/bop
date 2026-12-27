@@ -43,6 +43,8 @@ jobs:
           mkdir _site
           cp -r index.html settings.json menu.json css img blog sitemap.xml robots.txt _site/
           if [ -f CNAME ]; then cp CNAME _site/; fi
+          # make browsers fetch the new stylesheet after each update
+          find _site -name '*.html' -exec sed -i "s/site.css?v=dev/site.css?v=${GITHUB_SHA::7}/" {} +
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
