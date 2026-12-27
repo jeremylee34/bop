@@ -273,3 +273,5 @@ a[data-link=uber]::before,a[href*="ubereats.com"]::before{width:1.6em;height:1.6
 .fb-text{flex:1 1 260px}
 .fb-text h3{margin-bottom:6px}
 .fb-text p{margin:0 0 14px;color:var(--ink-2)}
+/* hero: the full table photo as a rounded rectangle */
+.plate.hero-photo{border-radius:28px;aspect-ratio:5/4}
