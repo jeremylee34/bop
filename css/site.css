@@ -355,3 +355,19 @@ html.lb-open{overflow:hidden}
 #seafood .sec-head p.hoki strong{color:var(--yolk)}
 #seafood .sec-head p.hoki img{width:36px;height:18px;border-radius:3px;flex:none}
 @media (max-width:600px){#seafood .sec-head p.hoki{border-radius:14px;font-size:.98rem;line-height:1.4}}
+/* hero animation: plays once on load; buttons are never delayed */
+.hero h1 .ln{display:block;color:inherit;background:none;padding:0;margin:0;transform:none;width:auto;max-width:none}
+@media (prefers-reduced-motion:no-preference){
+  .hero h1 .ln,.hero h1 .hl{opacity:0;animation:hero-pop .55s cubic-bezier(.2,.9,.3,1.2) forwards}
+  .hero h1 .ln:first-child{animation-delay:.05s}
+  .hero h1 .hl{animation-name:hero-pop-tilt;animation-delay:.25s}
+  .hero h1 .ln:last-child{animation-delay:.45s}
+  .hero-photo img{animation:hero-zoom 9s ease-out both}
+  .sticker{animation:hero-wobble .9s ease-in-out .7s both}
+  .price-tag{animation:hero-tag .5s cubic-bezier(.2,.9,.3,1.4) .9s both}
+}
+@keyframes hero-pop{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes hero-pop-tilt{from{opacity:0;transform:translateY(18px) rotate(-6deg) scale(.9)}to{opacity:1;transform:rotate(-1.5deg)}}
+@keyframes hero-zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+@keyframes hero-wobble{0%{transform:rotate(0)}20%{transform:rotate(-12deg) scale(1.06)}45%{transform:rotate(9deg)}70%{transform:rotate(-5deg)}100%{transform:rotate(0)}}
+@keyframes hero-tag{from{opacity:0;transform:rotate(-30deg) scale(.4)}to{opacity:1;transform:rotate(10deg) scale(1)}}
