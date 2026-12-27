@@ -371,3 +371,15 @@ html.lb-open{overflow:hidden}
 @keyframes hero-zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
 @keyframes hero-wobble{0%{transform:rotate(0)}20%{transform:rotate(-12deg) scale(1.06)}45%{transform:rotate(9deg)}70%{transform:rotate(-5deg)}100%{transform:rotate(0)}}
 @keyframes hero-tag{from{opacity:0;transform:rotate(-30deg) scale(.4)}to{opacity:1;transform:rotate(10deg) scale(1)}}
+/* rating line: same height while loading, loaded or failed (no layout shift) */
+.rating-pill{height:26px;line-height:26px;white-space:nowrap;max-width:100%;overflow:hidden}
+.rating-pill #heroRatingText{display:inline-flex;align-items:center;gap:6px;overflow:hidden;text-overflow:ellipsis}
+.rating-pill strong{font-size:1rem;line-height:26px}
+.rating-pill .stars{line-height:26px}
+/* CTA nudge once the intro has played: Call leads, Uber Eats follows gently */
+@media (prefers-reduced-motion:no-preference){
+  .hero .cta a.btn[data-link=phone]{animation:cta-nudge .9s ease-in-out 1.4s 2}
+  .hero .cta a.btn[data-link=uber]{animation:cta-nudge-soft .7s ease-in-out 3.3s 1}
+}
+@keyframes cta-nudge{0%{transform:none;box-shadow:0 0 0 0 rgba(255,224,58,.7)}25%{transform:scale(1.07) rotate(-1.5deg)}50%{transform:scale(1.04) rotate(1.5deg)}75%{transform:scale(1.06)}100%{transform:none;box-shadow:0 0 0 16px rgba(255,224,58,0)}}
+@keyframes cta-nudge-soft{0%,100%{transform:none}40%{transform:translateX(4px)}70%{transform:translateX(-2px)}}
