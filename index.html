@@ -230,7 +230,7 @@
     return '<li class="'+(add?'add':'')+'"><span class="n">'+esc(it.name)+mark+(it.details.length?'<small>'+it.details.map(esc).join('. ')+'</small>':'')+'</span><span class="p">'+price+'</span></li>';
   }
   function catHtml(s,withPhoto){
-    var head=(withPhoto&&s.photo)?'<div class="cat-head"><img src="'+esc(s.photo)+'" alt=""><div><h3>'+esc(s.title)+'</h3>'+(s.note?'<p class="note">'+esc(s.note)+'</p>':'')+'</div></div>'
+    var head=(withPhoto&&s.photo)?'<div class="cat-head"><img class="zoomable" src="'+esc(s.photo)+'" alt="'+esc(s.title)+'" tabindex="0" role="button" aria-label="See '+esc(s.title)+' photo bigger"><div><h3>'+esc(s.title)+'</h3>'+(s.note?'<p class="note">'+esc(s.note)+'</p>':'')+'</div></div>'
       :'<h3>'+esc(s.title.replace(/^Fish & Chips: /,''))+'</h3>'+(s.note?'<p class="note">'+esc(s.note)+'</p>':'');
     return '<div class="cat" id="'+slug(s.title)+'">'+head+'<ul class="items">'+s.items.map(itemRow).join('')+'</ul></div>';
   }
@@ -313,6 +313,10 @@
     function open(i){last=document.activeElement;show(i);box.hidden=false;document.documentElement.classList.add('lb-open');box.querySelector('.lb-close').focus();}
     function close(){box.hidden=true;document.documentElement.classList.remove('lb-open');if(last)last.focus();}
     document.getElementById('ownPhotos').addEventListener('click',function(e){var b=e.target.closest('.zoom');if(b)open(+b.getAttribute('data-i'));});
+    // round photos beside menu headings open in the same viewer
+    function openSrc(src){for(var k=0;k<OWN_PHOTOS.length;k++){if(OWN_PHOTOS[k][0]===src){open(k);return;}}}
+    document.addEventListener('click',function(e){var im=e.target.closest('img.zoomable');if(im)openSrc(im.getAttribute('src'));});
+    document.addEventListener('keydown',function(e){var im=e.target.closest&&e.target.closest('img.zoomable');if(im&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openSrc(im.getAttribute('src'));}});
     box.querySelector('.lb-close').onclick=close;
     box.querySelector('.lb-prev').onclick=function(){show(cur-1);};
     box.querySelector('.lb-next').onclick=function(){show(cur+1);};
