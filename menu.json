@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T16:17:35.051Z",
+  "updated": "2026-12-27T16:23:39.126Z",
   "source": "saved Square catalog",
   "sections": [
     {
@@ -294,40 +294,6 @@
       ]
     },
     {
-      "title": "Tteokbokki",
-      "group": "menu",
-      "note": "",
-      "photo": "img/tteok.jpg",
-      "items": [
-        {
-          "name": "Tteokbokki",
-          "details": [
-            "Rice cake, fish cake and egg in spicy sauce"
-          ],
-          "price": 22,
-          "flags": [
-            "spicy"
-          ]
-        },
-        {
-          "name": "+ Extra boiled egg",
-          "details": [],
-          "price": 3,
-          "flags": [
-            "addon"
-          ]
-        },
-        {
-          "name": "+ Gyoza (6 pcs)",
-          "details": [],
-          "price": 6,
-          "flags": [
-            "addon"
-          ]
-        }
-      ]
-    },
-    {
       "title": "Stir-Fried Yakisoba",
       "group": "menu",
       "note": "",
@@ -370,6 +336,40 @@
           "details": [],
           "price": 24,
           "flags": []
+        }
+      ]
+    },
+    {
+      "title": "Tteokbokki",
+      "group": "menu",
+      "note": "",
+      "photo": "img/tteok.jpg",
+      "items": [
+        {
+          "name": "Tteokbokki",
+          "details": [
+            "Rice cake, fish cake and egg in spicy sauce"
+          ],
+          "price": 22,
+          "flags": [
+            "spicy"
+          ]
+        },
+        {
+          "name": "+ Extra boiled egg",
+          "details": [],
+          "price": 3,
+          "flags": [
+            "addon"
+          ]
+        },
+        {
+          "name": "+ Gyoza (6 pcs)",
+          "details": [],
+          "price": 6,
+          "flags": [
+            "addon"
+          ]
         }
       ]
     },
