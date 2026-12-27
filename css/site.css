@@ -1,13 +1,13 @@
 body{margin:0}
 /* Layout: snack-bar signboard. Yellow hero, black menu board, white menu pages, black footer. Single brand look. */
 :root{
-  --ink:#141210;        /* brand black */
-  --ink-2:#2a2621;
+  --ink:#24160D;        /* brand black */
+  --ink-2:#4A3527;
   --yolk:#FFE03A;       /* brand yellow */
   --yolk-deep:#F2C500;
-  --paper:#FFFDF6;      /* menu page */
-  --rice:#F3EFE2;       /* soft panel */
-  --muted:#6d655a;
+  --paper:#FFF8EC;      /* menu page */
+  --rice:#EEDFC8;       /* soft panel */
+  --muted:#6E5A49;
   --chili:#D7301F;      /* spicy marker */
   --display:"Dela Gothic One","Arial Black",Impact,system-ui,sans-serif;
   --body:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -217,3 +217,17 @@ article.post a{font-weight:700}
 .post-card span{font-weight:700;margin-top:6px}
 .more-posts{border-top:4px solid var(--ink);margin-top:40px;padding-top:20px}
 .more-posts ul{padding-left:1.1em}
+
+/* brown theme: big colour panels are cocoa with cream text, yellow is only an accent */
+:root{--cocoa:#5A3820;--cream:#FFF1DC}
+.hero,.post-hero,#reviews{background:var(--cocoa);color:var(--cream)}
+.hero .btn-ghost,.post-hero .btn-ghost,#reviews .btn-ghost{color:var(--cream);border-color:var(--cream)}
+.hero .btn-ink,#reviews .btn-ink{border-color:var(--yolk)}
+.hero .btn:hover,#reviews .btn:hover{box-shadow:0 4px 0 var(--ink)}
+#reviews .sec-head p,#reviews .attrib{color:#E7D3B8}
+#reviews .stars{color:var(--yolk)}
+.post-hero .crumbs a{color:var(--yolk)}
+.plate,.post-hero img{border-color:var(--ink)}
+#reviews .card .btn-ghost,#reviews .review .btn-ghost{color:var(--ink);border-color:var(--ink)}
+#reviews .card,#reviews .review{color:var(--ink)}
+.card.yolk{background:var(--rice)}
