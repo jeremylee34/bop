@@ -247,21 +247,33 @@
     try{var ud=new Date(m.updated).toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric',timeZone:'Australia/Sydney'});document.getElementById('updated').textContent='Prices last updated '+ud+'.';document.getElementById('updatedTop').textContent='Prices last updated '+ud+'.';}catch(e){}
   }
 
-  // ---------- Google reviews (reviews.json is written by the publish workflow) ----------
+  // ---------- Google reviews (live from Google, only when the section is on screen) ----------
   function reviewFallback(){
     document.getElementById('reviewsBody').innerHTML='<div class="review-cta">'
       +'<div class="card"><h3>Read our reviews</h3><p>See what Miranda thinks of our KFC and bowls on Google.</p><a class="btn btn-ink" href="'+esc(S.mapsUrl)+'" target="_blank" rel="noopener">Read reviews on Google</a></div>'
       +'<div class="card"><h3>Leave a review</h3><p>Loved your meal? Tell people about it. It takes a minute.</p><a class="btn btn-ghost" href="'+esc(document.querySelector('[data-link=review]').href)+'" target="_blank" rel="noopener">Write a Google review</a></div></div>';
   }
   function stars(n){var r=Math.round(n);return '★★★★★'.slice(0,r)+'☆☆☆☆☆'.slice(0,5-r);}
+  // Google's terms don't allow storing reviews, so they're fetched live. To keep within the free allowance,
+  // they load only when a visitor scrolls to the section, and a daily cap on the key in Google Cloud stops overspend.
   function loadGoogle(){
-    getJSON('reviews.json').then(function(p){
-      if(!p||!p.rating)throw 0;
-      var revs=p.reviews||[];
-      var reviewLink=document.querySelector('[data-link=review]').href;
-      document.getElementById('reviewsBody').innerHTML='<div class="rating"><span class="big num">'+Number(p.rating).toFixed(1)+'</span><div><div class="stars" aria-label="'+p.rating+' out of 5">'+stars(p.rating)+'</div><div>'+(p.userRatingCount||0)+' Google reviews</div></div><div class="row" style="margin:0 0 0 auto"><a class="btn btn-ink" href="'+esc(p.googleMapsUri||S.mapsUrl)+'" target="_blank" rel="noopener">Read all</a><a class="btn btn-ghost" href="'+esc(reviewLink)+'" target="_blank" rel="noopener">Write a review</a></div></div>'
-        +(revs.length?'<div class="review-grid">'+revs.map(function(r){return '<article class="review"><div class="stars">'+stars(r.rating)+'</div><p>'+esc(r.text)+'</p><div class="who">'+(r.authorUri?'<a href="'+esc(r.authorUri)+'" target="_blank" rel="noopener">'+esc(r.author)+'</a>':esc(r.author))+' <span class="when">· '+esc(r.when)+'</span></div></article>';}).join('')+'</div>':'')+'<p class="attrib">Reviews from Google</p>';
-    }).catch(reviewFallback);
+    if(!S.googlePlaceId||!S.googleApiKey){reviewFallback();return;}
+    var sec=document.getElementById('reviews'),started=false;
+    function go(){
+      if(started)return;started=true;
+      fetch('https://places.googleapis.com/v1/places/'+encodeURIComponent(S.googlePlaceId)+'?languageCode=en',{headers:{'X-Goog-Api-Key':S.googleApiKey,'X-Goog-FieldMask':'rating,userRatingCount,reviews,googleMapsUri'}})
+      .then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(p){
+        if(!p.rating)throw 0;
+        var revs=(p.reviews||[]).filter(function(r){return r.text&&r.text.text;}).slice(0,3);
+        var reviewLink=document.querySelector('[data-link=review]').href;
+        document.getElementById('reviewsBody').innerHTML='<div class="rating"><span class="big num">'+Number(p.rating).toFixed(1)+'</span><div><div class="stars" aria-label="'+p.rating+' out of 5">'+stars(p.rating)+'</div><div>'+(p.userRatingCount||0)+' reviews on Google Maps</div></div><div class="row" style="margin:0 0 0 auto"><a class="btn btn-ink" href="'+esc(p.googleMapsUri||S.mapsUrl)+'" target="_blank" rel="noopener">Read all</a><a class="btn btn-ghost" href="'+esc(reviewLink)+'" target="_blank" rel="noopener">Write a review</a></div></div>'
+          +(revs.length?'<div class="review-grid">'+revs.map(function(r){var a=r.authorAttribution||{};
+            return '<article class="review"><div class="who">'+(a.photoUri?'<img class="avatar" src="'+esc(a.photoUri)+'" alt="" referrerpolicy="no-referrer">':'')+'<a href="'+esc(a.uri||'#')+'" target="_blank" rel="noopener">'+esc(a.displayName||'Google user')+'</a></div><div class="stars">'+stars(r.rating)+'</div><p>'+esc(r.text.text)+'</p><div class="when">'+esc(r.relativePublishTimeDescription||'')+(r.googleMapsUri?' · <a href="'+esc(r.googleMapsUri)+'" target="_blank" rel="noopener">View on Google Maps</a>':'')+'</div></article>';}).join('')+'</div>':'')
+          +'<p class="attrib">Reviews from Google Maps, shown in Google\'s "most relevant" order. Reviews follow <a href="https://support.google.com/contributionpolicy/" target="_blank" rel="noopener">Google\'s content policy</a>.</p>';
+      }).catch(reviewFallback);
+    }
+    reviewFallback();
+    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting;})){io.disconnect();go();}},{rootMargin:'300px'});io.observe(sec);}else go();
   }
 
   // ---------- photos and Instagram ----------

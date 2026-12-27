@@ -30,13 +30,14 @@ If a Square item is renamed or deleted, the website keeps its last price, and th
 
 ## Google reviews (optional)
 
-The site already links to your Google reviews. To also show your star rating and a few recent 4 and 5 star reviews:
+The site already links to your Google reviews. To also show your star rating and a few recent reviews:
 
-1. In Google Cloud, create an API key with **Places API (New)** turned on. Under API restrictions, allow only Places API (New).
-2. Add it to the repo as a secret named `GOOGLE_PLACES_API_KEY` (Settings > Secrets and variables > Actions). It never appears on the website.
-3. Find your Place ID with Google's Place ID Finder and put it in `settings.json` as `googlePlaceId`.
+1. In Google Cloud, create an API key with **Places API (New)** turned on. Restrict it in two ways: **Application restrictions > Websites**, adding `https://bopandroll.online/*` (and your other addresses), and **API restrictions**, allowing only Places API (New).
+2. Cap its use: in **APIs & Services > Places API (New) > Quotas**, set the daily request limit to 30. That keeps you inside Google's free monthly allowance (1,000 a month for Place Details with reviews). Once the cap is reached, the site shows the review buttons for the rest of the day.
+3. Find your Place ID with Google's Place ID Finder.
+4. Put the key and the Place ID in `settings.json` as `googleApiKey` and `googlePlaceId`.
 
-The publish workflow fetches the reviews at most once every 6 hours, about 120 requests a month, which is inside Google's free monthly allowance for Place Details. Visitors never call Google, so traffic doesn't add cost. If Google can't be reached, the section shows the "Read our reviews" and "Leave a review" buttons instead.
+The key is visible in the page source. That's normal for Google's browser keys, and the restrictions above stop anyone else using it. Google's terms don't allow saving copies of reviews, so they load live, and only when a visitor scrolls to the reviews section.
 
 Also set `googleReviewUrl` to your "Ask for reviews" link from Google Business Profile, so the "Write a review" buttons open the review box.
 

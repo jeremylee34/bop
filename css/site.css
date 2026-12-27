@@ -279,3 +279,7 @@ a[data-link=uber]::before,a[href*="ubereats.com"]::before{width:1.6em;height:1.6
 /* hero: the full table photo as a rounded rectangle */
 .plate.hero-photo{border-radius:28px;aspect-ratio:5/4}
 a.fb-card::before{content:none;display:none}
+.review .who{display:flex;align-items:center;gap:8px}
+.review .avatar{width:28px;height:28px;border-radius:50%}
+.review .when a{color:inherit}
+#reviews .review .stars{color:#E8A500}
