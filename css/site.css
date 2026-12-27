@@ -297,3 +297,11 @@ a.fb-card::before{content:none;display:none}
 .sticker{transform:none;padding:3%;box-sizing:border-box;box-shadow:6px 6px 0 var(--ink)}
 .sticker img{display:block;border-radius:0}
 .brand img{border-radius:50%;background:#fff}
+/* hero: one main action (call), one quieter (Uber Eats), rating as plain text */
+.hero .cta .btn-ink{background:var(--yolk);color:var(--ink);border-color:var(--yolk)}
+.hero .cta .btn-ghost{border-color:rgba(255,241,220,.35);font-weight:600}
+.hero .cta .btn-ghost:hover{border-color:var(--cream)}
+.rating-pill{padding:0;border:0;background:none;border-radius:0;font-weight:400;font-size:.95rem;color:#E7D3B8;gap:8px}
+.rating-pill:hover{border:0;text-decoration:underline;text-underline-offset:3px}
+.rating-pill .g{width:18px;height:18px;background-size:11px}
+.rating-pill strong{font-size:1rem}
