@@ -55,7 +55,7 @@ New posts then appear on the site by themselves. Without an ID, the site shows a
 3. Connect the repo to **Cloudflare Pages** or **Netlify** (free plans). There's no build command, and the output folder is the root (`/`).
 4. Add your own domain in Cloudflare or Netlify if you have one, e.g. bopandroll.com.au.
 
-The **Update menu from Square** workflow then runs every hour. You can also run it by hand from the Actions tab.
+The **Publish website** workflow then runs every hour: it reads the latest prices from Square and puts the site live with them. It never commits, so `menu.json` in the repo is only the fallback used if Square can't be reached. You can also run it by hand from the Actions tab.
 
 To test without Square: `node menu/build-menu.mjs --catalog saved-catalog.json`.
 
@@ -77,4 +77,4 @@ Posts quote prices from December 2026 and point readers to the home page menu fo
 
 ## GitHub Pages
 
-`.github/workflows/deploy.yml` puts the site live on GitHub Pages whenever `main` changes and after each hourly price update. There's no build step. One-time setup: in the repo go to Settings > Pages and set Source to "GitHub Actions". For your own domain, add it under Settings > Pages > Custom domain and add the DNS records GitHub shows you. HTTPS is free and automatic.
+`.github/workflows/site.yml` puts the site live on GitHub Pages whenever `main` changes and every hour with fresh Square prices. There's no build step. One-time setup: in the repo go to Settings > Pages and set Source to "GitHub Actions". For your own domain, add it under Settings > Pages > Custom domain and add the DNS records GitHub shows you. HTTPS is free and automatic.
