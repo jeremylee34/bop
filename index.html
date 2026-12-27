@@ -41,6 +41,7 @@
         <p class="eyebrow" data-text="tagline">Korean snack bar · Miranda Mall</p>
         <h1>Crunchy chicken. <span>Big bowls.</span> Fast.</h1>
         <p class="lede">Korean fried chicken, cup bop, poke bowls, tteokbokki and proper fish &amp; chips. Call ahead for pickup or get it delivered.</p>
+        <a class="rating-pill" id="heroRating" href="#reviews"><span class="g" aria-hidden="true"></span><span id="heroRatingText">Read our Google reviews</span></a>
         <div class="cta">
           <a class="btn btn-ink" data-link="phone" href="tel:+61490524322">Call for pickup · <span data-text="phone">0490 524 322</span></a>
           <a class="btn btn-ghost" data-link="uber" href="#" target="_blank" rel="noopener">Order on Uber Eats</a>
@@ -257,13 +258,18 @@
   function stars(n){var r=Math.round(n);return '★★★★★'.slice(0,r)+'☆☆☆☆☆'.slice(0,5-r);}
   // Google's terms don't allow storing reviews, so they're fetched live. To keep within the free allowance,
   // they load only when a visitor scrolls to the section, and a daily cap on the key in Google Cloud stops overspend.
+  var placeReq=null;
+  function placeData(){
+    if(!placeReq)placeReq=fetch('https://places.googleapis.com/v1/places/'+encodeURIComponent(S.googlePlaceId)+'?languageCode=en',{headers:{'X-Goog-Api-Key':S.googleApiKey,'X-Goog-FieldMask':'rating,userRatingCount,reviews,googleMapsUri'}})
+      .then(function(r){if(!r.ok)throw 0;return r.json();});
+    return placeReq;
+  }
   function loadGoogle(){
     if(!S.googlePlaceId||!S.googleApiKey){reviewFallback();return;}
     var sec=document.getElementById('reviews'),started=false;
     function go(){
       if(started)return;started=true;
-      fetch('https://places.googleapis.com/v1/places/'+encodeURIComponent(S.googlePlaceId)+'?languageCode=en',{headers:{'X-Goog-Api-Key':S.googleApiKey,'X-Goog-FieldMask':'rating,userRatingCount,reviews,googleMapsUri'}})
-      .then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(p){
+      placeData().then(function(p){
         if(!p.rating)throw 0;
         var revs=(p.reviews||[]).filter(function(r){return r.text&&r.text.text;}).slice(0,3);
         var reviewLink=document.querySelector('[data-link=review]').href;
@@ -274,6 +280,13 @@
       }).catch(reviewFallback);
     }
     reviewFallback();
+    // Hero badge: live rating, fetched once per page view and shared with the reviews section (no caching, per Google's terms).
+    placeData().then(function(p){
+      if(!p.rating)return;
+      document.getElementById('heroRatingText').innerHTML='<strong class="num">'+Number(p.rating).toFixed(1)+'</strong> <span class="stars" aria-hidden="true">'+stars(p.rating)+'</span> from '+(p.userRatingCount||0)+' Google reviews';
+      document.getElementById('heroRating').setAttribute('aria-label','Rated '+Number(p.rating).toFixed(1)+' out of 5 from '+(p.userRatingCount||0)+' Google reviews');
+      document.getElementById('heroRating').classList.add('live');
+    }).catch(function(){});
     if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting;})){io.disconnect();go();}},{rootMargin:'300px'});io.observe(sec);}else go();
   }
 

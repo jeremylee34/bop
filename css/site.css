@@ -286,3 +286,10 @@ a.fb-card::before{content:none;display:none}
 /* wide fish & chips banner under the heading */
 .fish-banner{display:block;width:100%;height:auto;aspect-ratio:5/2;object-fit:cover;border-radius:18px;border:3px solid var(--yolk);margin:-8px 0 32px}
 @media(max-width:640px){.fish-banner{aspect-ratio:16/9;border-radius:14px}}
+/* hero Google rating pill */
+.rating-pill{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;padding:8px 16px 8px 10px;border-radius:999px;background:rgba(255,241,220,.08);border:2px solid rgba(255,224,58,.55);color:var(--cream);text-decoration:none;font-weight:500;line-height:1.2}
+.rating-pill:hover{border-color:var(--yolk)}
+.rating-pill .g{width:22px;height:22px;flex:none;border-radius:50%;background:#fff url(../img/icons/google.svg) center/14px no-repeat}
+.rating-pill strong{font-size:1.15rem;color:var(--yolk)}
+.rating-pill .stars{color:#FFC21A;letter-spacing:1px}
+@media(max-width:420px){.rating-pill{font-size:.86rem;gap:7px}.rating-pill .stars{letter-spacing:0}}
