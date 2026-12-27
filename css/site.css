@@ -260,3 +260,4 @@ a.phone.num::before{display:none}
 a[data-link=review]{--ico:url(../img/icons/google.svg)}
 a[data-link=review]::before{background:#4285F4}
 a[data-link=uber]::before,a[href*="ubereats.com"]::before{width:1.6em;height:1.6em;vertical-align:-.45em}
+.updated-inline{font-weight:700;font-size:.9rem;color:var(--ink-2)}

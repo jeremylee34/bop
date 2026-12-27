@@ -70,7 +70,7 @@
 
   <section id="menu">
     <div class="wrap">
-      <div class="sec-head"><h2>Menu</h2><p>Prices in AUD. 🌶 marks the spicy ones.</p></div>
+      <div class="sec-head"><h2>Menu</h2><p>Prices in AUD. 🌶 marks the spicy ones.<br><span class="updated-inline" id="updatedTop"></span></p></div>
       <nav class="chips" id="chips" aria-label="Menu sections"></nav>
       <div class="menu-grid" id="menuBody"><p class="loading">Loading menu…</p></div>
     </div>
@@ -241,7 +241,7 @@
     document.getElementById('seafoodBody').innerHTML=m.sections.filter(function(s){return s.group==='seafood';}).map(function(s){return catHtml(s,false);}).join('');
     var kfc=m.sections.filter(function(s){return /fried chicken/i.test(s.title);})[0];
     if(kfc&&typeof kfc.items[0].price==='number')document.getElementById('heroPrice').textContent='$'+money(kfc.items[0].price);
-    try{document.getElementById('updated').textContent='Prices last updated '+new Date(m.updated).toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric',timeZone:'Australia/Sydney'})+'.';}catch(e){}
+    try{var ud=new Date(m.updated).toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric',timeZone:'Australia/Sydney'});document.getElementById('updated').textContent='Prices last updated '+ud+'.';document.getElementById('updatedTop').textContent='Prices last updated '+ud+'.';}catch(e){}
   }
 
   // ---------- Google reviews and photos (optional, needs googlePlaceId + googleApiKey) ----------
