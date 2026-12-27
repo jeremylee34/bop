@@ -101,7 +101,7 @@
 
   <section id="photos">
     <div class="wrap">
-      <div class="sec-head"><h2>Photos</h2><p>Straight from the kitchen.</p></div>
+      <div class="sec-head"><h2>Photos</h2><p>Straight from the kitchen. <span class="tap-hint">Tap a photo to see it bigger.</span></p></div>
       <div class="gallery" id="ownPhotos"></div>
 
       <div id="instaWrap">
@@ -230,7 +230,7 @@
     return '<li class="'+(add?'add':'')+'"><span class="n">'+esc(it.name)+mark+(it.details.length?'<small>'+it.details.map(esc).join('. ')+'</small>':'')+'</span><span class="p">'+price+'</span></li>';
   }
   function catHtml(s,withPhoto){
-    var head=(withPhoto&&s.photo)?'<div class="cat-head"><img src="'+esc(s.photo)+'" alt=""><div><h3>'+esc(s.title)+'</h3>'+(s.note?'<p class="note">'+esc(s.note)+'</p>':'')+'</div></div>'
+    var head=(withPhoto&&s.photo)?'<div class="cat-head"><img class="zoomable" src="'+esc(s.photo)+'" alt="'+esc(s.title)+'" tabindex="0" role="button" aria-label="See '+esc(s.title)+' photo bigger"><div><h3>'+esc(s.title)+'</h3>'+(s.note?'<p class="note">'+esc(s.note)+'</p>':'')+'</div></div>'
       :'<h3>'+esc(s.title.replace(/^Fish & Chips: /,''))+'</h3>'+(s.note?'<p class="note">'+esc(s.note)+'</p>':'');
     return '<div class="cat" id="'+slug(s.title)+'">'+head+'<ul class="items">'+s.items.map(itemRow).join('')+'</ul></div>';
   }
@@ -293,13 +293,37 @@
 
   // ---------- photos and Instagram ----------
   function renderPhotos(){
-    document.getElementById('ownPhotos').innerHTML=OWN_PHOTOS.map(function(p){return '<figure><img loading="lazy" src="'+p[0]+'" alt="'+esc(p[1])+'"><figcaption>'+esc(p[1])+'</figcaption></figure>';}).join('');
+    document.getElementById('ownPhotos').innerHTML=OWN_PHOTOS.map(function(p,i){return '<figure><button type="button" class="zoom" data-i="'+i+'" aria-label="Open photo: '+esc(p[1])+'"><img loading="lazy" src="'+p[0]+'" alt="'+esc(p[1])+'"></button><figcaption>'+esc(p[1])+'</figcaption></figure>';}).join('');
+    lightbox();
     var box=document.getElementById('instaFeed');
     if(S.instagramWidgetId){
       var s=document.createElement('script');s.type='module';s.src='https://w.behold.so/widget.js';document.head.appendChild(s);
       var w=document.createElement('behold-widget');w.setAttribute('feed-id',S.instagramWidgetId);box.appendChild(w);
     }
     box.insertAdjacentHTML('beforeend','<p style="margin:16px 0 0"><a class="btn btn-ink" href="https://www.instagram.com/'+esc(S.instagram)+'" target="_blank" rel="noopener">See our latest posts on Instagram</a></p>');
+  }
+
+  // ---------- photo lightbox: tap a photo to open it large ----------
+  function lightbox(){
+    var box=document.createElement('div');box.className='lightbox';box.hidden=true;box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','Photo viewer');
+    box.innerHTML='<button type="button" class="lb-close" aria-label="Close">&times;</button><button type="button" class="lb-prev" aria-label="Previous photo">&#8249;</button><figure><img alt=""><figcaption></figcaption></figure><button type="button" class="lb-next" aria-label="Next photo">&#8250;</button>';
+    document.body.appendChild(box);
+    var img=box.querySelector('img'),cap=box.querySelector('figcaption'),cur=0,last=null,x0=null;
+    function show(i){cur=(i+OWN_PHOTOS.length)%OWN_PHOTOS.length;img.src=OWN_PHOTOS[cur][0];img.alt=OWN_PHOTOS[cur][1];cap.textContent=OWN_PHOTOS[cur][1]+'  ·  '+(cur+1)+' / '+OWN_PHOTOS.length;}
+    function open(i){last=document.activeElement;show(i);box.hidden=false;document.documentElement.classList.add('lb-open');box.querySelector('.lb-close').focus();}
+    function close(){box.hidden=true;document.documentElement.classList.remove('lb-open');if(last)last.focus();}
+    document.getElementById('ownPhotos').addEventListener('click',function(e){var b=e.target.closest('.zoom');if(b)open(+b.getAttribute('data-i'));});
+    // round photos beside menu headings open in the same viewer
+    function openSrc(src){for(var k=0;k<OWN_PHOTOS.length;k++){if(OWN_PHOTOS[k][0]===src){open(k);return;}}}
+    document.addEventListener('click',function(e){var im=e.target.closest('img.zoomable');if(im)openSrc(im.getAttribute('src'));});
+    document.addEventListener('keydown',function(e){var im=e.target.closest&&e.target.closest('img.zoomable');if(im&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openSrc(im.getAttribute('src'));}});
+    box.querySelector('.lb-close').onclick=close;
+    box.querySelector('.lb-prev').onclick=function(){show(cur-1);};
+    box.querySelector('.lb-next').onclick=function(){show(cur+1);};
+    box.addEventListener('click',function(e){if(e.target===box)close();});
+    document.addEventListener('keydown',function(e){if(box.hidden)return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft')show(cur-1);else if(e.key==='ArrowRight')show(cur+1);});
+    box.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+    box.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));});
   }
 
   function renderFacebook(){
