@@ -323,3 +323,8 @@ a.phone.num:hover .tap{background:var(--ink);color:var(--yolk)}
 @media (max-width:420px){.nav .brand{font-size:1rem;gap:8px}.nav .btn{padding:8px 12px}}
 @media (max-width:420px){.nav .btn-outline::before{display:none}.nav .nav-call + .btn{margin-left:6px}}
 .nav .nav-call + .btn{margin-left:-10px!important}
+/* footer links: icon hugs its label, more space between links */
+.socials{gap:10px 30px}
+.socials a{gap:0}
+.socials a::before{margin-right:.35em!important}
+.socials a[href*="ubereats.com"]::before,.socials a[data-link=uber]::before{margin-right:.3em!important}
