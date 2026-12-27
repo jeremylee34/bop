@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T10:15:27.691Z",
+  "updated": "2026-12-27T13:35:08.732Z",
   "source": "saved Square catalog",
   "sections": [
     {
@@ -331,7 +331,7 @@
       "title": "Stir-Fried Yakisoba / Udon",
       "group": "menu",
       "note": "",
-      "photo": "",
+      "photo": "img/yakisoba.jpg",
       "items": [
         {
           "name": "Beef / Chicken / Tofu",
@@ -351,7 +351,7 @@
       "title": "Soups",
       "group": "menu",
       "note": "",
-      "photo": "",
+      "photo": "img/udon-soup.jpg",
       "items": [
         {
           "name": "Dumpling Soup",
@@ -391,7 +391,7 @@
       "title": "Curry Bop",
       "group": "menu",
       "note": "",
-      "photo": "",
+      "photo": "img/curry.jpg",
       "items": [
         {
           "name": "Vegetable",
@@ -411,7 +411,7 @@
       "title": "Dumplings & Snacks",
       "group": "menu",
       "note": "",
-      "photo": "",
+      "photo": "img/gyoza.jpg",
       "items": [
         {
           "name": "Dumplings",

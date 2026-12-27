@@ -6,10 +6,10 @@ Cup Bop,menu,Rice bowl with salad and sauce,img/cupbop.jpg
 Bibimbop,menu,Mixed vegetables on rice,img/bibimbop.jpg
 Poke Bowl,menu,"Dressings: Chilli Mayo, Garlic Mayo, Korean BBQ, Honey Mustard, Roasted Sesame, Balsamic Vinaigrette, Yuzu",img/poke.jpg
 Tteokbokki,menu,,img/tteok.jpg
-Stir-Fried Yakisoba / Udon,menu,,
-Soups,menu,,
-Curry Bop,menu,,
-Dumplings & Snacks,menu,,
+Stir-Fried Yakisoba / Udon,menu,,img/yakisoba.jpg
+Soups,menu,,img/udon-soup.jpg
+Curry Bop,menu,,img/curry.jpg
+Dumplings & Snacks,menu,,img/gyoza.jpg
 Chips & Salads,menu,,
 Fish & Chips: Meal for One,seafood,,
 Fish & Chips: Value Packs,seafood,,
