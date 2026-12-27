@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T13:35:08.732Z",
+  "updated": "2026-12-27T16:17:35.051Z",
   "source": "saved Square catalog",
   "sections": [
     {
@@ -328,13 +328,39 @@
       ]
     },
     {
-      "title": "Stir-Fried Yakisoba / Udon",
+      "title": "Stir-Fried Yakisoba",
       "group": "menu",
       "note": "",
       "photo": "img/yakisoba.jpg",
       "items": [
         {
           "name": "Beef / Chicken / Tofu",
+          "details": [],
+          "price": 21,
+          "flags": []
+        },
+        {
+          "name": "Prawn",
+          "details": [],
+          "price": 24,
+          "flags": []
+        }
+      ]
+    },
+    {
+      "title": "Stir-Fried Udon",
+      "group": "menu",
+      "note": "",
+      "photo": "img/udon.jpg",
+      "items": [
+        {
+          "name": "Beef / Chicken / Tofu",
+          "details": [],
+          "price": 21,
+          "flags": []
+        },
+        {
+          "name": "Kimchi",
           "details": [],
           "price": 21,
           "flags": []

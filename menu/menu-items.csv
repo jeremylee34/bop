@@ -34,8 +34,11 @@ Poke Bowl,,,+ Avocado,,3,addon
 Tteokbokki,Tteokbeokki,Regular,Tteokbokki,"Rice cake, fish cake and egg in spicy sauce",,spicy
 Tteokbokki,,,+ Extra boiled egg,,3,addon
 Tteokbokki,,,+ Gyoza (6 pcs),,6,addon
-Stir-Fried Yakisoba / Udon,Yakisoba,Beef,Beef / Chicken / Tofu,,,
-Stir-Fried Yakisoba / Udon,Yakisoba,Prawn,Prawn,,,
+Stir-Fried Yakisoba,Yakisoba,Beef,Beef / Chicken / Tofu,,,
+Stir-Fried Yakisoba,Yakisoba,Prawn,Prawn,,,
+Stir-Fried Udon,Fry Udon,Beef,Beef / Chicken / Tofu,,,
+Stir-Fried Udon,Fry Udon,Kimchi,Kimchi,,,
+Stir-Fried Udon,Fry Udon,Prawn,Prawn,,,
 Soups,Dumpling Soup,Pork,Dumpling Soup,"Pork, Vegetable or Kimchi",,
 Soups,Udon Soup,Plain,"Udon Noodle Soup, Plain",,,veg
 Soups,Udon Soup,Teriyaki Chicken,Udon Noodle Soup,"Chicken, Kimchi or Prawn",,
