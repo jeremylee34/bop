@@ -283,7 +283,3 @@ a.fb-card::before{content:none;display:none}
 .review .avatar{width:28px;height:28px;border-radius:50%}
 .review .when a{color:inherit}
 #reviews .review .stars{color:#E8A500}
-/* text tile where we don't have a good photo yet */
-.text-tile{display:grid;place-items:center;text-align:center;background:var(--cocoa,#3A2314);color:var(--yolk);font-family:var(--display);font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.05;aspect-ratio:16/10;width:100%}
-.post-hero .text-tile{max-width:360px;aspect-ratio:1;border-radius:50%;border:5px solid var(--ink);box-shadow:10px 10px 0 var(--ink);justify-self:center}
-.post-card .text-tile{border-bottom:2px solid var(--ink)}
