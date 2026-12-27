@@ -283,10 +283,11 @@
 
   function renderFacebook(){
     if(!S.facebookFeed)return;
-    var u='https://www.facebook.com/plugins/page.php?href='+encodeURIComponent('https://www.facebook.com/'+S.facebook)+'&tabs=timeline&width=500&height=560&small_header=true&adapt_container_width=true&hide_cover=false';
+    // Facebook's page box no longer shows posts reliably (and never shows Reels), so show the page header only, in a follow card.
     var link='https://www.facebook.com/'+esc(S.facebook);
-    document.getElementById('fbFeed').innerHTML='<div class="fb-grid"><div class="fb-frame"><div class="fb-fallback"><p>Our latest Facebook posts show here.</p><a class="btn btn-ink" href="'+link+'" target="_blank" rel="noopener">Open our Facebook page</a></div><iframe title="Bop &amp; Roll on Facebook" src="'+u+'" width="500" height="560" scrolling="no" frameborder="0" loading="lazy" allow="encrypted-media"></iframe></div>'
-      +'<div class="card fb-card"><h3>Follow us on Facebook</h3><p>New deals, holiday hours and specials go up on our page first.</p><a class="btn btn-ink" href="'+link+'" target="_blank" rel="noopener">Follow @'+esc(S.facebook)+'</a></div></div>';
+    var u='https://www.facebook.com/plugins/page.php?href='+encodeURIComponent('https://www.facebook.com/'+S.facebook)+'&tabs=&width=340&height=130&small_header=false&adapt_container_width=true&hide_cover=false';
+    document.getElementById('fbFeed').innerHTML='<div class="card fb-card"><div class="fb-frame"><iframe title="Bop &amp; Roll on Facebook" src="'+u+'" width="340" height="130" scrolling="no" frameborder="0" loading="lazy" allow="encrypted-media"></iframe></div>'
+      +'<div class="fb-text"><h3>Follow us on Facebook</h3><p>New deals, holiday hours and specials go up on our page first.</p><a class="btn btn-ink" href="'+link+'" target="_blank" rel="noopener">See our latest posts</a></div></div>';
     document.getElementById('fbWrap').hidden=false;
   }
 
