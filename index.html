@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=dev">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "Bop & Roll", "description": "Korean snack bar in Miranda Mall: Korean fried chicken, cup bop, poke bowls, tteokbokki and fish and chips.", "servesCuisine": ["Korean", "Korean fried chicken", "Fish and chips"], "telephone": "+61 490 524 322", "priceRange": "$$", "address": {"@type": "PostalAddress", "streetAddress": "Shop 18, 4-6 Wandella Rd", "addressLocality": "Miranda", "addressRegion": "NSW", "postalCode": "2228", "addressCountry": "AU"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "10:00", "closes": "16:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "10:00", "closes": "17:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "10:00", "closes": "19:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "10:00", "closes": "19:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "10:00", "closes": "19:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "19:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "11:00", "closes": "16:00"}], "sameAs": ["https://www.instagram.com/bopnroll", "https://www.facebook.com/bopandroll"], "hasMenu": "#menu", "acceptsReservations": false}</script>
 
 </head>
@@ -283,11 +283,12 @@
 
   function renderFacebook(){
     if(!S.facebookFeed)return;
-    // Facebook's page box no longer shows posts reliably (and never shows Reels), so show the page header only, in a follow card.
+    // Our own card: Facebook's embed is unreliable (no posts, no Reels, blocked by privacy settings).
     var link='https://www.facebook.com/'+esc(S.facebook);
-    var u='https://www.facebook.com/plugins/page.php?href='+encodeURIComponent('https://www.facebook.com/'+S.facebook)+'&tabs=&width=340&height=130&small_header=false&adapt_container_width=true&hide_cover=false';
-    document.getElementById('fbFeed').innerHTML='<div class="card fb-card"><div class="fb-frame"><iframe title="Bop &amp; Roll on Facebook" src="'+u+'" width="340" height="130" scrolling="no" frameborder="0" loading="lazy" allow="encrypted-media"></iframe></div>'
-      +'<div class="fb-text"><h3>Follow us on Facebook</h3><p>New deals, holiday hours and specials go up on our page first.</p><a class="btn btn-ink" href="'+link+'" target="_blank" rel="noopener">See our latest posts</a></div></div>';
+    document.getElementById('fbFeed').innerHTML='<a class="card fb-card" href="'+link+'" target="_blank" rel="noopener">'
+      +'<img class="fb-photo" loading="lazy" src="img/hero.jpg" alt="">'
+      +'<div class="fb-text"><div class="fb-id"><img src="img/favicon.png" alt=""><div><strong>Bop &amp; Roll</strong><span>@'+esc(S.facebook)+' on Facebook</span></div></div>'
+      +'<p>New deals, holiday hours and specials go up on our Facebook page first.</p><span class="btn btn-ink">Follow us on Facebook</span></div></a>';
     document.getElementById('fbWrap').hidden=false;
   }
 
