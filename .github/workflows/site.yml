@@ -38,11 +38,25 @@ jobs:
             git checkout -- menu.json
             echo "::warning::Couldn't read prices from Square, so the site uses the prices saved in menu.json."
           fi
+      - name: Pick the reviews cache slot (one Google request per 6 hours)
+        id: slot
+        run: echo "key=google-reviews-$(date -u +%Y%m%d)-$(( 10#$(date -u +%H) / 6 ))" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        id: reviews
+        with:
+          path: reviews.json
+          key: ${{ steps.slot.outputs.key }}
+      - name: Get Google reviews
+        if: steps.reviews.outputs.cache-hit != 'true'
+        env:
+          GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
+        run: node menu/build-reviews.mjs
       - name: Collect the site files
         run: |
           mkdir _site
           cp -r index.html settings.json menu.json css img blog sitemap.xml robots.txt _site/
           if [ -f CNAME ]; then cp CNAME _site/; fi
+          if [ -f reviews.json ]; then cp reviews.json _site/; fi
           # make browsers fetch the new stylesheet after each update
           find _site -name '*.html' -exec sed -i "s/site.css?v=dev/site.css?v=${GITHUB_SHA::7}/" {} +
       - uses: actions/configure-pages@v5

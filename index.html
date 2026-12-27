@@ -100,10 +100,7 @@
     <div class="wrap">
       <div class="sec-head"><h2>Photos</h2><p>Straight from the kitchen.</p></div>
       <div class="gallery" id="ownPhotos"></div>
-      <div id="googlePhotos" hidden>
-        <div class="photo-sub"><h3>From Google</h3><a data-link="maps" href="#" target="_blank" rel="noopener">See all on Google Maps</a></div>
-        <div class="gallery" id="googleGallery"></div>
-      </div>
+
       <div id="instaWrap">
         <div class="photo-sub"><h3>On Instagram</h3><a data-link="instagram" href="#" target="_blank" rel="noopener">Follow <span data-text="instagramHandle">@bopnroll</span></a></div>
         <div id="instaFeed"></div>
@@ -250,7 +247,7 @@
     try{var ud=new Date(m.updated).toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric',timeZone:'Australia/Sydney'});document.getElementById('updated').textContent='Prices last updated '+ud+'.';document.getElementById('updatedTop').textContent='Prices last updated '+ud+'.';}catch(e){}
   }
 
-  // ---------- Google reviews and photos (optional, needs googlePlaceId + googleApiKey) ----------
+  // ---------- Google reviews (reviews.json is written by the publish workflow) ----------
   function reviewFallback(){
     document.getElementById('reviewsBody').innerHTML='<div class="review-cta">'
       +'<div class="card"><h3>Read our reviews</h3><p>See what Miranda thinks of our KFC and bowls on Google.</p><a class="btn btn-ink" href="'+esc(S.mapsUrl)+'" target="_blank" rel="noopener">Read reviews on Google</a></div>'
@@ -258,15 +255,12 @@
   }
   function stars(n){var r=Math.round(n);return '★★★★★'.slice(0,r)+'☆☆☆☆☆'.slice(0,5-r);}
   function loadGoogle(){
-    if(!S.googlePlaceId||!S.googleApiKey){reviewFallback();return;}
-    fetch('https://places.googleapis.com/v1/places/'+encodeURIComponent(S.googlePlaceId)+'?languageCode=en',{headers:{'X-Goog-Api-Key':S.googleApiKey,'X-Goog-FieldMask':'rating,userRatingCount,reviews,photos,googleMapsUri'}})
-    .then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(p){
-      var revs=(p.reviews||[]).filter(function(r){return r.rating>=4&&r.text;}).slice(0,3);
+    getJSON('reviews.json').then(function(p){
+      if(!p||!p.rating)throw 0;
+      var revs=p.reviews||[];
       var reviewLink=document.querySelector('[data-link=review]').href;
-      document.getElementById('reviewsBody').innerHTML='<div class="rating"><span class="big num">'+(p.rating||0).toFixed(1)+'</span><div><div class="stars" aria-label="'+p.rating+' out of 5">'+stars(p.rating||0)+'</div><div>'+(p.userRatingCount||0)+' Google reviews</div></div><div class="row" style="margin:0 0 0 auto"><a class="btn btn-ink" href="'+esc(p.googleMapsUri||S.mapsUrl)+'" target="_blank" rel="noopener">Read all</a><a class="btn btn-ghost" href="'+esc(reviewLink)+'" target="_blank" rel="noopener">Write a review</a></div></div>'
-        +'<div class="review-grid">'+revs.map(function(r){var a=r.authorAttribution||{};return '<article class="review"><div class="stars">'+stars(r.rating)+'</div><p>'+esc(r.text.text)+'</p><div class="who"><a href="'+esc(a.uri||'#')+'" target="_blank" rel="noopener">'+esc(a.displayName||'Google user')+'</a> <span class="when">· '+esc(r.relativePublishTimeDescription||'')+'</span></div></article>';}).join('')+'</div><p class="attrib">Reviews from Google</p>';
-      var ph=(p.photos||[]).slice(0,8);
-      if(ph.length){document.getElementById('googleGallery').innerHTML=ph.map(function(x){var a=(x.authorAttributions||[])[0]||{};return '<a href="'+esc(x.googleMapsUri||p.googleMapsUri||S.mapsUrl)+'" target="_blank" rel="noopener"><img loading="lazy" src="https://places.googleapis.com/v1/'+x.name+'/media?maxWidthPx=500&key='+encodeURIComponent(S.googleApiKey)+'" alt="Photo of Bop &amp; Roll'+(a.displayName?' by '+esc(a.displayName):'')+'"></a>';}).join('');document.getElementById('googlePhotos').hidden=false;}
+      document.getElementById('reviewsBody').innerHTML='<div class="rating"><span class="big num">'+Number(p.rating).toFixed(1)+'</span><div><div class="stars" aria-label="'+p.rating+' out of 5">'+stars(p.rating)+'</div><div>'+(p.userRatingCount||0)+' Google reviews</div></div><div class="row" style="margin:0 0 0 auto"><a class="btn btn-ink" href="'+esc(p.googleMapsUri||S.mapsUrl)+'" target="_blank" rel="noopener">Read all</a><a class="btn btn-ghost" href="'+esc(reviewLink)+'" target="_blank" rel="noopener">Write a review</a></div></div>'
+        +(revs.length?'<div class="review-grid">'+revs.map(function(r){return '<article class="review"><div class="stars">'+stars(r.rating)+'</div><p>'+esc(r.text)+'</p><div class="who">'+(r.authorUri?'<a href="'+esc(r.authorUri)+'" target="_blank" rel="noopener">'+esc(r.author)+'</a>':esc(r.author))+' <span class="when">· '+esc(r.when)+'</span></div></article>';}).join('')+'</div>':'')+'<p class="attrib">Reviews from Google</p>';
     }).catch(reviewFallback);
   }
 

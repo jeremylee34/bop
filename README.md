@@ -28,17 +28,17 @@ CSV files open in Excel, Numbers or Google Sheets. Save them as CSV again.
 
 If a Square item is renamed or deleted, the website keeps its last price, and the update log lists it under "Check these".
 
-## Google reviews and photos (optional)
+## Google reviews (optional)
 
-The site already links to your Google reviews. To show your star rating, recent reviews and Google photos on the page:
+The site already links to your Google reviews. To also show your star rating and a few recent 4 and 5 star reviews:
 
-1. In Google Cloud, create an API key with **Places API (New)** turned on. Restrict it to your website's address.
-2. Find your Place ID with Google's Place ID Finder.
-3. Put both in `settings.json` as `googleApiKey` and `googlePlaceId`.
+1. In Google Cloud, create an API key with **Places API (New)** turned on. Under API restrictions, allow only Places API (New).
+2. Add it to the repo as a secret named `GOOGLE_PLACES_API_KEY` (Settings > Secrets and variables > Actions). It never appears on the website.
+3. Find your Place ID with Google's Place ID Finder and put it in `settings.json` as `googlePlaceId`.
+
+The publish workflow fetches the reviews at most once every 6 hours, about 120 requests a month, which is inside Google's free monthly allowance for Place Details. Visitors never call Google, so traffic doesn't add cost. If Google can't be reached, the section shows the "Read our reviews" and "Leave a review" buttons instead.
 
 Also set `googleReviewUrl` to your "Ask for reviews" link from Google Business Profile, so the "Write a review" buttons open the review box.
-
-Google gives a monthly free allowance that a small shop's site normally stays inside, but check current pricing when you set it up.
 
 ## Instagram photos (optional)
 
