@@ -6,6 +6,7 @@ on:
     - cron: "17 * * * *"   # every hour
   workflow_dispatch: {}     # lets you press "Run workflow" to update straight away
   push:
+    branches: [main]
     paths: ["menu/**"]      # also runs when you edit the menu files
 permissions:
   contents: write
@@ -20,8 +21,15 @@ jobs:
       - name: Build menu.json from Square
         env:
           SQUARE_ACCESS_TOKEN: ${{ secrets.SQUARE_ACCESS_TOKEN }}
-        run: node menu/build-menu.mjs
+        run: |
+          if [ -z "$SQUARE_ACCESS_TOKEN" ]; then
+            echo "::warning::SQUARE_ACCESS_TOKEN secret is not set yet, so prices were not updated. See README."
+            echo "SKIP=1" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          node menu/build-menu.mjs
       - name: Save if prices changed
+        if: env.SKIP != '1'
         run: |
           if git diff --quiet -I '"updated"' -- menu.json; then
             echo "No price changes."
