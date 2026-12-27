@@ -276,9 +276,8 @@
     if(S.instagramWidgetId){
       var s=document.createElement('script');s.type='module';s.src='https://w.behold.so/widget.js';document.head.appendChild(s);
       var w=document.createElement('behold-widget');w.setAttribute('feed-id',S.instagramWidgetId);box.appendChild(w);
-    }else{
-      box.innerHTML='<a class="btn btn-ink" href="https://www.instagram.com/'+esc(S.instagram)+'" target="_blank" rel="noopener">See our latest posts on Instagram</a>';
     }
+    box.insertAdjacentHTML('beforeend','<p style="margin:16px 0 0"><a class="btn btn-ink" href="https://www.instagram.com/'+esc(S.instagram)+'" target="_blank" rel="noopener">See our latest posts on Instagram</a></p>');
   }
 
   function renderFacebook(){
