@@ -32,7 +32,7 @@ If a Square item is renamed or deleted, the website keeps its last price, and th
 
 The site already links to your Google reviews. To also show your star rating and a few recent reviews:
 
-1. In Google Cloud, create an API key with **Places API (New)** turned on. Restrict it in two ways: **Application restrictions > Websites**, adding `https://bopandroll.online/*` (and your other addresses), and **API restrictions**, allowing only Places API (New).
+1. In Google Cloud, create an API key with **Places API (New)** turned on. Restrict it in two ways: **Application restrictions > Websites**, adding `https://bopandroll.com.au/*` (and your other addresses), and **API restrictions**, allowing only Places API (New).
 2. Cap its use: in **APIs & Services > Places API (New) > Quotas**, set the daily request limit to 30. That keeps you inside Google's free monthly allowance (1,000 a month for Place Details with reviews). Once the cap is reached, the site shows the review buttons for the rest of the day.
 3. Find your Place ID with Google's Place ID Finder.
 4. Put the key and the Place ID in `settings.json` as `googleApiKey` and `googlePlaceId`.
