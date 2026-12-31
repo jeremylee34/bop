@@ -26,6 +26,7 @@
     "Sunday": "11:00-16:00"
   },
   "specialHours": [
+    { "date": "2026-12-31", "label": "New Year's Eve", "hours": "10:00-17:00" },
     { "date": "2027-01-01", "label": "New Year's Day", "hours": "closed" }
   ],
   "announcement": ""
