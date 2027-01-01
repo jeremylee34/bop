@@ -6,6 +6,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Guides to Korean fried chicken, rice bowls, tteokbokki, lunch deals and fish and chips from Bop & Roll in Miranda Mall, Sutherland Shire.">
 <link rel="canonical" href="https://bopandroll.com.au/blog/">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FHHK935LPF"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-FHHK935LPF');
+/* Count taps on order and call buttons: events "order_uber_eats" and "call_phone", with where on the page they were tapped. */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';
+var where=(a.closest('.sticky-call')?'sticky_bar':a.closest('header,nav')?'header':a.closest('footer')?'footer':a.closest('.hero')?'hero':a.closest('section[id]')?a.closest('section[id]').id:'page');
+if(a.dataset.link==='uber'||/ubereats\.com|order\.store/.test(h))gtag('event','order_uber_eats',{link_text:(a.textContent||'').trim().slice(0,40),placement:where});
+else if(h.indexOf('tel:')===0)gtag('event','call_phone',{placement:where});},true);
+</script>
 <meta property="og:title" content="Blog">
 <meta property="og:description" content="Guides to Korean fried chicken, rice bowls, tteokbokki, lunch deals and fish and chips from Bop & Roll in Miranda Mall, Sutherland Shire.">
 <meta property="og:type" content="website">
