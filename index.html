@@ -7,6 +7,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Korean restaurant and takeaway in Miranda Mall, Sutherland Shire. Korean fried chicken, cup bop, bibimbop, poke bowls, tteokbokki and fish &amp; chips. Call for pickup or order delivery on Uber Eats.">
 <link rel="canonical" href="https://bopandroll.com.au/">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FHHK935LPF"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-FHHK935LPF');
+/* Count taps on order and call buttons: events "order_uber_eats" and "call_phone", with where on the page they were tapped. */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';
+var where=(a.closest('.sticky-call')?'sticky_bar':a.closest('header,nav')?'header':a.closest('footer')?'footer':a.closest('.hero')?'hero':a.closest('section[id]')?a.closest('section[id]').id:'page');
+if(a.dataset.link==='uber'||/ubereats\.com|order\.store/.test(h))gtag('event','order_uber_eats',{link_text:(a.textContent||'').trim().slice(0,40),placement:where});
+else if(h.indexOf('tel:')===0)gtag('event','call_phone',{placement:where});},true);
+</script>
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
